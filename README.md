@@ -168,6 +168,9 @@ pnpm test    # reading and writing amounts
   "Code" tab shows that file, the "Source" tab shows the registry file.
 - A template is shown in a window of its own: `app/preview/` with the data of a made-up household
   (`components/preview/`). A new one needs its page in `components/preview/pages.tsx`.
+- The mark is drawn in `app/icon.svg` and repeated in `components/docs/logo.tsx` for the header. If it
+  changes, redraw `app/icon.png` (96px), `app/apple-icon.png` (180px, no round corners, iOS cuts them)
+  and `app/favicon.ico` (16, 32 and 48px).
 - The public URL comes from `NEXT_PUBLIC_REGISTRY_URL` (default: `https://ui.carlosrgl.com`), see
   `lib/config.ts`. The first address, `crdg-registry.vercel.app`, still answers.
 

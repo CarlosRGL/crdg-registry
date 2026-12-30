@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { AUTHOR_URL, REPOSITORY_URL } from '@/lib/config';
+import { Logo } from './logo';
 import { MobileNav } from './mobile-nav';
 import { ThemePicker } from './theme-picker';
 import { ThemeToggle } from './theme-toggle';
@@ -20,9 +21,7 @@ export function SiteHeader() {
                     href="/"
                     className={`${TOUCH} flex items-center gap-2 rounded-md font-semibold outline-offset-4 outline-ring focus-visible:outline-2`}
                 >
-                    <span className="flex size-6 items-center justify-center rounded-md bg-primary text-xs text-primary-foreground">
-                        cr
-                    </span>
+                    <Logo />
                     @crdg
                     <span className="hidden font-normal text-muted-foreground lg:inline">shadcn registry</span>
                 </Link>
