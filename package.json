@@ -2,6 +2,7 @@
   "name": "crdg-registry",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "theme:css": "node scripts/theme-css.mjs",
     "registry:build": "shadcn build",

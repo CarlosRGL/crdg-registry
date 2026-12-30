@@ -189,3 +189,8 @@ alone, which is written by hand.
 
 A new component needs an example (`examples/{name}.tsx` + `examples/index.tsx`) to get a preview;
 without one, its page only shows the source.
+
+## License
+
+[MIT](LICENSE). The Loniar components are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui),
+also under MIT.
