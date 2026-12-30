@@ -4,17 +4,140 @@
   "homepage": "https://github.com/CarlosRGL/crdg-registry",
   "items": [
     {
+      "name": "page-states",
+      "title": "Empty and error states",
+      "description": "What a page or a list shows when it is empty, and when it could not be loaded. The retry button shows it is working and keeps its width.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/app/empty-state.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/empty-state.tsx"
+        },
+        {
+          "path": "registry/app/load-error.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/load-error.tsx"
+        }
+      ],
+      "docs": "Uses the `Button` of your project. Write the retry texts once, in a component of your app that calls `LoadError`.",
+      "categories": [
+        "app"
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "mobile-tab-bar",
+      "title": "Mobile tab bar",
+      "description": "Navigation at the bottom of the screen on phones, with a count on a tab. It leaves the iPhone home indicator free and works with the link of any router.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/app/mobile-tab-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/mobile-tab-bar.tsx"
+        }
+      ],
+      "docs": "Leave room under your pages: `pb-[calc(4rem+env(safe-area-inset-bottom))]` and `md:pb-0`.",
+      "categories": [
+        "app"
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "money",
+      "title": "Money",
+      "description": "Writes amounts in cents in the language of the reader, and reads what a person types or pastes, sums included.",
+      "files": [
+        {
+          "path": "registry/app/money.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/money.tsx"
+        },
+        {
+          "path": "registry/app/lib/money.ts",
+          "type": "registry:lib",
+          "target": "@lib/crdg/money.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-negative": "var(--negative)",
+          "color-positive": "var(--positive)"
+        },
+        "light": {
+          "negative": "oklch(0.565 0.24 27.325)",
+          "positive": "oklch(0.508 0.118 165.612)"
+        },
+        "dark": {
+          "negative": "oklch(0.704 0.191 22.216)",
+          "positive": "oklch(0.765 0.177 163.223)"
+        }
+      },
+      "docs": "Set the language and the currency once, in a component of your app that calls `Money`. The colors are `--negative` and `--positive` in your CSS.",
+      "categories": [
+        "app"
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "spending-dots",
+      "title": "Spending dots",
+      "description": "The spending of a month, one column of dots per day. Each dot is worth the same round amount, written under the chart, and one large bill does not flatten the other days.",
+      "files": [
+        {
+          "path": "registry/app/spending-dots.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/spending-dots.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "series-2": "#eb6834",
+          "series-other": "#8f8e87"
+        },
+        "dark": {
+          "series-2": "#d95926",
+          "series-other": "#7a7973"
+        }
+      },
+      "docs": "The colors are `--series-2` for the days that stand out and `--series-other` for the rest, in your CSS.",
+      "categories": [
+        "app"
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "stable-label",
+      "title": "Stable label",
+      "description": "A text that changes without moving what sits next to it: Copy then Copied, or a month between its two arrows.",
+      "files": [
+        {
+          "path": "registry/app/stable-label.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/stable-label.tsx"
+        }
+      ],
+      "categories": [
+        "app"
+      ],
+      "type": "registry:component"
+    },
+    {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "loniar-theme",
-      "type": "registry:theme",
       "title": "Loniar",
-      "description": "Cool blue-grey neutrals, indigo accent, dense type scale (13.5px), cool shadows. Light and dark.",
       "author": "crdg",
-      "registryDependencies": [
-        "font-geist"
-      ],
+      "description": "Cool blue-grey neutrals, indigo accent, dense type scale (13.5px), cool shadows. Light and dark.",
       "dependencies": [
         "tw-animate-css"
+      ],
+      "registryDependencies": [
+        "font-geist"
       ],
       "cssVars": {
         "theme": {
@@ -263,11 +386,11 @@
             "outline-offset": "2px"
           }
         }
-      }
+      },
+      "type": "registry:theme"
     },
     {
       "name": "loniar",
-      "type": "registry:theme",
       "title": "Loniar (theme + components)",
       "registryDependencies": [
         "@crdg/loniar-theme",
@@ -313,16 +436,22 @@
         "@crdg/skeletons",
         "@crdg/use-mobile",
         "@crdg/use-appearance"
-      ]
+      ],
+      "type": "registry:theme"
     },
     {
       "name": "alert-dialog",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
         "@crdg/button"
+      ],
+      "files": [
+        {
+          "path": "registry/crdg/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -343,20 +472,20 @@
           "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/alert-dialog.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "alert",
-      "type": "registry:ui",
       "dependencies": [
         "class-variance-authority"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-fg-2": "var(--fg-2)",
@@ -385,16 +514,10 @@
           "fg-2": "#b6b9c9"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/alert.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "avatar",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -404,16 +527,22 @@
           "path": "registry/crdg/ui/avatar.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "badge",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-success-soft": "var(--success-soft)",
@@ -439,16 +568,10 @@
           "info": "#72a5ea"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/badge.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "breadcrumb",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -459,17 +582,23 @@
           "path": "registry/crdg/ui/breadcrumb.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "button",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
       ],
       "registryDependencies": [
         "@crdg/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/crdg/ui/button.tsx",
+          "type": "registry:ui"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -492,16 +621,10 @@
           "border-strong": "#373946"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/button.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "card",
-      "type": "registry:ui",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -509,16 +632,22 @@
           "path": "registry/crdg/ui/card.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "checkbox",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-border-strong": "var(--border-strong)"
@@ -530,16 +659,10 @@
           "border-strong": "#373946"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/checkbox.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "collapsible",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -549,17 +672,23 @@
           "path": "registry/crdg/ui/collapsible.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "dialog",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
         "@crdg/button"
+      ],
+      "files": [
+        {
+          "path": "registry/crdg/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -580,21 +709,21 @@
           "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/dialog.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "dropdown-menu",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-destructive-soft": "var(--destructive-soft)",
@@ -610,16 +739,10 @@
           "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/dropdown-menu.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "field",
-      "type": "registry:ui",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -632,11 +755,11 @@
           "path": "registry/crdg/ui/field.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "icon",
-      "type": "registry:ui",
       "dependencies": [
         "lucide-react"
       ],
@@ -646,16 +769,22 @@
           "path": "registry/crdg/ui/icon.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "input-otp",
-      "type": "registry:ui",
       "dependencies": [
         "input-otp",
         "lucide-react"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-border-strong": "var(--border-strong)"
@@ -667,20 +796,20 @@
           "border-strong": "#373946"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/input-otp.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "input",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "spacing-control-xs": "22px",
@@ -694,16 +823,10 @@
           "border-strong": "#373946"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/input.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "label",
-      "type": "registry:ui",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -711,11 +834,11 @@
           "path": "registry/crdg/ui/label.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "navigation-menu",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -727,11 +850,11 @@
           "path": "registry/crdg/ui/navigation-menu.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "pagination",
-      "type": "registry:ui",
       "dependencies": [
         "lucide-react"
       ],
@@ -743,11 +866,11 @@
           "path": "registry/crdg/ui/pagination.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "placeholder-pattern",
-      "type": "registry:ui",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -755,15 +878,21 @@
           "path": "registry/crdg/ui/placeholder-pattern.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "popover",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "shadow-pop": "var(--elevation-pop)"
@@ -777,20 +906,20 @@
           "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/popover.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "radio-group",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-border-strong": "var(--border-strong)"
@@ -802,21 +931,21 @@
           "border-strong": "#373946"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/radio-group.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "select",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "spacing-control-sm": "26px",
@@ -833,16 +962,10 @@
           "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/select.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "separator",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -852,17 +975,23 @@
           "path": "registry/crdg/ui/separator.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "sheet",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
         "@crdg/button"
+      ],
+      "files": [
+        {
+          "path": "registry/crdg/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -883,16 +1012,10 @@
           "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/sheet.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "sidebar",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -907,26 +1030,32 @@
         "@crdg/tooltip",
         "@crdg/use-mobile"
       ],
+      "files": [
+        {
+          "path": "registry/crdg/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "text-2xs": "11px",
           "text-2xs--line-height": "16px"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/sidebar.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "skeleton",
-      "type": "registry:ui",
       "dependencies": [
         "class-variance-authority"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-surface-3": "var(--surface-3)"
@@ -938,16 +1067,10 @@
           "surface-3": "#272832"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/skeleton.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "sonner",
-      "type": "registry:ui",
       "dependencies": [
         "lucide-react",
         "sonner"
@@ -960,11 +1083,11 @@
           "path": "registry/crdg/ui/sonner.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "spinner",
-      "type": "registry:ui",
       "dependencies": [
         "lucide-react"
       ],
@@ -974,11 +1097,11 @@
           "path": "registry/crdg/ui/spinner.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "switch",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -988,11 +1111,11 @@
           "path": "registry/crdg/ui/switch.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "table",
-      "type": "registry:ui",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -1000,33 +1123,39 @@
           "path": "registry/crdg/ui/table.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "tabs",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
       ],
       "registryDependencies": [],
-      "cssVars": {
-        "theme": {
-          "spacing-control-md": "30px"
-        }
-      },
       "files": [
         {
           "path": "registry/crdg/ui/tabs.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "spacing-control-md": "30px"
+        }
+      },
+      "type": "registry:ui"
     },
     {
       "name": "textarea",
-      "type": "registry:ui",
       "dependencies": [],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-border-strong": "var(--border-strong)"
@@ -1038,16 +1167,10 @@
           "border-strong": "#373946"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/textarea.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "toggle-group",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -1060,16 +1183,22 @@
           "path": "registry/crdg/ui/toggle-group.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "toggle",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
       "cssVars": {
         "theme": {
           "text-meta": "12.5px",
@@ -1083,16 +1212,10 @@
           "dur": "140ms"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/ui/toggle.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "type": "registry:ui"
     },
     {
       "name": "tooltip",
-      "type": "registry:ui",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1102,11 +1225,11 @@
           "path": "registry/crdg/ui/tooltip.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "type": "registry:ui"
     },
     {
       "name": "confirm-dialog",
-      "type": "registry:component",
       "dependencies": [],
       "registryDependencies": [
         "@crdg/alert-dialog"
@@ -1117,15 +1240,22 @@
           "type": "registry:component",
           "target": "@components/states/confirm-dialog.tsx"
         }
-      ]
+      ],
+      "type": "registry:component"
     },
     {
       "name": "empty-state",
-      "type": "registry:component",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/states/empty-state.tsx",
+          "type": "registry:component",
+          "target": "@components/states/empty-state.tsx"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-surface-2": "var(--surface-2)",
@@ -1139,17 +1269,10 @@
           "surface-2": "#202129"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/states/empty-state.tsx",
-          "type": "registry:component",
-          "target": "@components/states/empty-state.tsx"
-        }
-      ]
+      "type": "registry:component"
     },
     {
       "name": "error-state",
-      "type": "registry:component",
       "dependencies": [
         "lucide-react"
       ],
@@ -1163,15 +1286,22 @@
           "type": "registry:component",
           "target": "@components/states/error-state.tsx"
         }
-      ]
+      ],
+      "type": "registry:component"
     },
     {
       "name": "offline-banner",
-      "type": "registry:component",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/crdg/states/offline-banner.tsx",
+          "type": "registry:component",
+          "target": "@components/states/offline-banner.tsx"
+        }
+      ],
       "cssVars": {
         "theme": {
           "color-warning-soft": "var(--warning-soft)",
@@ -1185,20 +1315,20 @@
           "warning": "#d8a443"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/states/offline-banner.tsx",
-          "type": "registry:component",
-          "target": "@components/states/offline-banner.tsx"
-        }
-      ]
+      "type": "registry:component"
     },
     {
       "name": "skeletons",
-      "type": "registry:component",
       "dependencies": [],
       "registryDependencies": [
         "@crdg/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/crdg/states/skeletons.tsx",
+          "type": "registry:component",
+          "target": "@components/states/skeletons.tsx"
+        }
       ],
       "cssVars": {
         "theme": {
@@ -1213,17 +1343,10 @@
           "elevation-card": "0 0 0 1px var(--border)"
         }
       },
-      "files": [
-        {
-          "path": "registry/crdg/states/skeletons.tsx",
-          "type": "registry:component",
-          "target": "@components/states/skeletons.tsx"
-        }
-      ]
+      "type": "registry:component"
     },
     {
       "name": "use-mobile",
-      "type": "registry:hook",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -1231,11 +1354,11 @@
           "path": "registry/crdg/hooks/use-mobile.tsx",
           "type": "registry:hook"
         }
-      ]
+      ],
+      "type": "registry:hook"
     },
     {
       "name": "use-appearance",
-      "type": "registry:hook",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -1243,11 +1366,11 @@
           "path": "registry/crdg/hooks/use-appearance.tsx",
           "type": "registry:hook"
         }
-      ]
+      ],
+      "type": "registry:hook"
     },
     {
       "name": "use-inertia-toasts",
-      "type": "registry:hook",
       "dependencies": [
         "@inertiajs/react",
         "sonner"
@@ -1260,7 +1383,8 @@
           "path": "registry/crdg/hooks/use-inertia-toasts.ts",
           "type": "registry:hook"
         }
-      ]
+      ],
+      "type": "registry:hook"
     }
   ]
 }

@@ -20,8 +20,11 @@ import icon from './icon';
 import input from './input';
 import inputOtp from './input-otp';
 import label from './label';
+import mobileTabBar from './mobile-tab-bar';
+import money from './money';
 import navigationMenu from './navigation-menu';
 import offlineBanner from './offline-banner';
+import pageStates from './page-states';
 import pagination from './pagination';
 import placeholderPattern from './placeholder-pattern';
 import popover from './popover';
@@ -33,7 +36,9 @@ import sidebar from './sidebar';
 import skeleton from './skeleton';
 import skeletons from './skeletons';
 import sonner from './sonner';
+import spendingDots from './spending-dots';
 import spinner from './spinner';
+import stableLabel from './stable-label';
 import switchExample from './switch';
 import table from './table';
 import tabs from './tabs';
@@ -65,8 +70,11 @@ const EXAMPLES: Record<string, ComponentType> = {
     input,
     'input-otp': inputOtp,
     label,
+    'mobile-tab-bar': mobileTabBar,
+    money,
     'navigation-menu': navigationMenu,
     'offline-banner': offlineBanner,
+    'page-states': pageStates,
     pagination,
     'placeholder-pattern': placeholderPattern,
     popover,
@@ -78,7 +86,9 @@ const EXAMPLES: Record<string, ComponentType> = {
     skeleton,
     skeletons,
     sonner,
+    'spending-dots': spendingDots,
     spinner,
+    'stable-label': stableLabel,
     switch: switchExample,
     table,
     tabs,

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "money",
+  "title": "Money",
+  "description": "Writes amounts in cents in the language of the reader, and reads what a person types or pastes, sums included.",
+  "files": [
+    {
+      "path": "registry/app/money.tsx",
+      "content": "import { formatMoney } from '@/lib/crdg/money';\nimport type { MoneyFormat } from '@/lib/crdg/money';\nimport { cn } from '@/lib/utils';\n\n/** An amount on one line, in digits of equal width, red below zero. */\nexport function Money({\n    cents,\n    positive = false,\n    plain = false,\n    className,\n    ...format\n}: MoneyFormat & {\n    cents: number;\n    /** Green above zero, for what comes in. */\n    positive?: boolean;\n    /** No color, even below zero: a column of spending is all below zero. */\n    plain?: boolean;\n    className?: string;\n}) {\n    return (\n        <span\n            className={cn(\n                'whitespace-nowrap tabular-nums',\n                !plain && cents < 0 && 'text-negative',\n                positive && cents > 0 && 'text-positive',\n                className,\n            )}\n        >\n            {formatMoney(cents, format)}\n        </span>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/crdg/money.tsx"
+    },
+    {
+      "path": "registry/app/lib/money.ts",
+      "content": "export type MoneyFormat = {\n    /** Language tag: `fr-FR`, `en-GB`. */\n    locale: string;\n    /** ISO code: `EUR`. */\n    currency: string;\n    /** No decimals: `1 235 €`. */\n    whole?: boolean;\n};\n\nconst formatters = new Map<string, Intl.NumberFormat>();\n\n/** Building a formatter is slow and a list shows hundreds of amounts: each one is kept. */\nfunction formatterFor({ locale, currency, whole }: MoneyFormat) {\n    const key = `${locale}/${currency}/${whole ? 'whole' : 'exact'}`;\n    const known = formatters.get(key);\n\n    if (known) {\n        return known;\n    }\n\n    const formatter = new Intl.NumberFormat(locale, {\n        style: 'currency',\n        currency,\n        ...(whole && { minimumFractionDigits: 0, maximumFractionDigits: 0 }),\n    });\n    formatters.set(key, formatter);\n\n    return formatter;\n}\n\n/** Writes an amount in cents: `1 234,56 €` in French, `€1,234.56` in English. */\nexport function formatMoney(cents: number, format: MoneyFormat): string {\n    const amount = format.whole ? Math.round(cents / 100) : cents / 100;\n\n    // `+ 0`: the opposite of an empty total is `-0`, written `-0,00 €`.\n    return formatterFor(format).format(amount + 0);\n}\n\n/** Writes cents in a form field the way people type them: `1234,56`, or `1234.56` in English. */\nexport function moneyToInput(cents: number, locale: string): string {\n    return (cents / 100 + 0).toLocaleString(locale, {\n        useGrouping: false,\n        minimumFractionDigits: 2,\n        maximumFractionDigits: 2,\n    });\n}\n\n/** Spaces of any width and the currency go; the minus sign of some languages becomes a hyphen. */\nfunction compact(input: string): string {\n    return input.replace(/[\\s\\p{Sc}]/gu, '').replaceAll('−', '-');\n}\n\n/**\n * Reads an amount typed or pasted by a person (`1 234,56`, `1234.5`, `-21,56 €`,\n * `1.234,56`) into whole cents, without going through floating point.\n *\n * Returns null when it is not an amount, or when it can be read two ways:\n * `1.234` is a thousand and more in Spanish, a little over one in English.\n */\nexport function parseMoney(input: string): number | null {\n    let amount = compact(input);\n\n    // Two different separators: the first one marks the thousands.\n    const thousands =\n        /^[+-]?\\d{1,3}([.,])\\d{3}(?:\\1\\d{3})*(?!\\1)[.,]\\d{1,2}$/.exec(amount);\n\n    if (thousands) {\n        amount = amount.replaceAll(thousands[1], '');\n    }\n\n    const match = /^([+-]?)(\\d+)(?:[.,](\\d{0,2}))?$/.exec(amount);\n\n    if (!match) {\n        return null;\n    }\n\n    const [, sign, units, decimals = ''] = match;\n    const cents = Number(units) * 100 + Number(decimals.padEnd(2, '0'));\n\n    return sign === '-' && cents !== 0 ? -cents : cents;\n}\n\n/**\n * Reads an amount or a sum typed in a field (`650+20`, `100-12,50`) into whole\n * cents. Returns null when it is not one.\n */\nexport function evaluateMoney(input: string): number | null {\n    const sum = compact(input);\n    const terms = sum.match(/[+-]?[^+-]+/g);\n\n    if (!terms || terms.join('') !== sum) {\n        return null;\n    }\n\n    let total = 0;\n\n    for (const term of terms) {\n        const cents = parseMoney(term);\n\n        if (cents === null) {\n            return null;\n        }\n\n        total += cents;\n    }\n\n    return total;\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/crdg/money.ts"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-negative": "var(--negative)",
+      "color-positive": "var(--positive)"
+    },
+    "light": {
+      "negative": "oklch(0.565 0.24 27.325)",
+      "positive": "oklch(0.508 0.118 165.612)"
+    },
+    "dark": {
+      "negative": "oklch(0.704 0.191 22.216)",
+      "positive": "oklch(0.765 0.177 163.223)"
+    }
+  },
+  "docs": "Set the language and the currency once, in a component of your app that calls `Money`. The colors are `--negative` and `--positive` in your CSS.",
+  "categories": [
+    "app"
+  ],
+  "type": "registry:component"
+}

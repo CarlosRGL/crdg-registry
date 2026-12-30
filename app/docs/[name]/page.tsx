@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Fragment } from 'react';
 import { CodeBlock, Command } from '@/components/docs/code-block';
 import { ItemTabs } from '@/components/docs/item-tabs';
 import { ThemeShowcase } from '@/components/docs/theme-showcase';
@@ -67,6 +68,23 @@ function Dependencies({ item }: { item: RegistryItem }) {
     );
 }
 
+/** `docs` is written in Markdown for the CLI. The only markup used is `code`. */
+function Docs({ text }: { text: string }) {
+    return (
+        <p className="max-w-2xl text-fg-2">
+            {text.split('`').map((part, index) =>
+                index % 2 === 1 ? (
+                    <code key={index} className="font-mono text-xs whitespace-nowrap">
+                        {part}
+                    </code>
+                ) : (
+                    part
+                ),
+            )}
+        </p>
+    );
+}
+
 export default async function ItemPage({ params }: Props) {
     const item = getItem((await params).name);
 
@@ -74,8 +92,12 @@ export default async function ItemPage({ params }: Props) {
         notFound();
     }
 
-    const file = item.files?.[0];
-    const source = file ? readSource(file.path) : null;
+    const files = (item.files ?? []).map((file) => ({
+        path: file.target?.replace('@', '') ?? file.path.replace('registry/crdg/', ''),
+        installed: Boolean(file.target),
+        source: readSource(file.path) ?? '',
+    }));
+    const targets = files.filter((file) => file.installed);
     const example = readExample(item.name);
 
     return (
@@ -89,22 +111,36 @@ export default async function ItemPage({ params }: Props) {
             <section className="space-y-3">
                 <h2 className="text-lg font-semibold">Installation</h2>
                 <Command value={`npx shadcn add @crdg/${item.name}`} />
-                {file?.target && (
+                {targets.length > 0 && (
                     <p className="text-muted-foreground">
-                        Installed to <code className="font-mono text-xs">{file.target.replace('@', '')}</code>.
+                        Installed to{' '}
+                        {targets.map((file, index) => (
+                            <Fragment key={file.path}>
+                                {index > 0 && ' and '}
+                                <code className="font-mono text-xs">{file.path}</code>
+                            </Fragment>
+                        ))}
+                        .
                     </p>
                 )}
+                {item.docs && <Docs text={item.docs} />}
             </section>
 
             {item.name === 'loniar-theme' && <ThemeShowcase />}
 
-            {source && file && (
+            {files.length > 0 && (
                 <section className="space-y-3">
                     <h2 className="text-lg font-semibold">{example ? 'Example' : 'Code'}</h2>
                     <ItemTabs
                         name={item.name}
                         code={example ? <CodeBlock code={example} title={`examples/${item.name}.tsx`} /> : undefined}
-                        source={<CodeBlock code={source} title={file.path.replace('registry/crdg/', '')} />}
+                        source={
+                            <div className="space-y-3">
+                                {files.map((file) => (
+                                    <CodeBlock key={file.path} code={file.source} title={file.path} />
+                                ))}
+                            </div>
+                        }
                     />
                 </section>
             )}

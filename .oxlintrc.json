@@ -31,6 +31,13 @@
         "shadcn/no-arbitrary-values": "off",
         "shadcn/require-static-classes": "off"
       }
+    },
+    {
+      "files": ["registry/app/**"],
+      "rules": {
+        "shadcn/no-restyle": "off",
+        "shadcn/no-arbitrary-values": "off"
+      }
     }
   ]
 }

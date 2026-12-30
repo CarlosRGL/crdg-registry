@@ -1,15 +1,57 @@
 # @crdg — shadcn registry
 
-shadcn registry for the **loniar** theme and its Base UI components, with its documentation
-showcase. A single Next.js site serves both: the documentation pages and the registry items
-(`/r/{name}.json`), deployed on Vercel.
+A shadcn registry in two parts:
 
-Requirements: Tailwind v4 and a shadcn project using a **Base UI** style (`base-*` in `components.json`, the `shadcn init` default). Components depend on `@base-ui/react`.
+- **App components**, from my own apps: empty and failed pages, a tab bar for phones, amounts, a
+  spending chart. They work in any shadcn project (Radix, Base UI or UI SDK) and take its colors.
+- **Loniar**, a complete theme with its Base UI components.
+
+One Next.js site on Vercel serves the documentation and the registry items (`/r/{name}.json`).
+Both parts need Tailwind v4.
 
 ```json
 // components.json
 "registries": { "@crdg": "https://crdg-registry.vercel.app/r/{name}.json" }
 ```
+
+## App components
+
+```bash
+npx shadcn add @crdg/page-states @crdg/mobile-tab-bar @crdg/money @crdg/spending-dots @crdg/stable-label
+```
+
+| Item | What it gives |
+|---|---|
+| `page-states` | `EmptyState`, and `LoadError` with a retry button that shows it is working |
+| `mobile-tab-bar` | Navigation at the bottom of the screen on phones, with a count on a tab |
+| `money` | `Money`, plus functions that write, read and add up amounts in cents |
+| `spending-dots` | The spending of a month in dots, each worth the same round amount |
+| `stable-label` | A text that changes without moving what sits next to it |
+
+The files go to `components/crdg/` and `lib/crdg/`, apart from your own. To update them, run the same
+command with `--overwrite`: it only replaces the files of the registry.
+
+Every text is a prop, and so are the language and the currency. Write yours once, in a component of
+your app, and let the pages use that one:
+
+```tsx
+// components/money.tsx
+import { Money as Base } from '@/components/crdg/money';
+import { intlLocale } from '@/lib/i18n';
+
+export function Money(props: { cents: number; positive?: boolean; plain?: boolean; className?: string }) {
+    return <Base locale={intlLocale()} currency="EUR" {...props} />;
+}
+```
+
+`money` and `spending-dots` add the colors they use to your CSS (`--negative`, `--positive`,
+`--series-2`, `--series-other`) and keep yours if you already have them. Text colors reach 4.5:1 and
+dots 3:1 on a card, in light and dark.
+
+## Loniar
+
+Loniar needs a shadcn project with a **Base UI** style (`base-*` in `components.json`, the
+`shadcn init` default): its components depend on `@base-ui/react`.
 
 ```bash
 npx shadcn add @crdg/loniar              # theme + all components
@@ -27,7 +69,7 @@ without it, a script or an agent stops at the first question with part of the fi
 Call `useInertiaToasts()` once, next to the `<Toaster />`. Call `initializeTheme()`
 (`@crdg/use-appearance`) when the app starts.
 
-## What the theme changes in your project
+### What the theme changes in your project
 
 - **Type scale.** `loniar-theme` redefines Tailwind's scale for the whole project: `text-sm` is
   13.5px (body), `text-base` 14.5px, plus `text-meta` (12.5px) and `text-2xs` (11px).
@@ -53,18 +95,20 @@ Next.js App Router server components.
 pnpm install
 pnpm dev     # theme CSS + shadcn build + next dev
 pnpm build   # theme CSS + shadcn build (→ public/r) + next build
+pnpm test    # reading and writing amounts
 ```
 
-- `registry.json` and `registry/crdg/` hold everything that is distributed. The showcase imports these
-  files through aliases (`@/components/ui/*` → `registry/crdg/ui/*`, same for `states/` and
-  `hooks/`), so it shows exactly what is distributed.
+- `registry/app/` holds the app components and their own `registry.json`; `registry.json` and
+  `registry/crdg/` hold loniar. The showcase imports these files through aliases
+  (`@/components/crdg/*` → `registry/app/*`, `@/components/ui/*` → `registry/crdg/ui/*`, same for
+  `states/` and `hooks/`), so it shows exactly what is distributed.
 - `app/theme.css` is generated from the `loniar-theme` item by `scripts/theme-css.mjs` (not committed).
 - One example per item in `examples/{name}.tsx`, registered in `examples/index.tsx`; the
   "Code" tab shows that file, the "Source" tab shows the registry file.
 - The public URL comes from `NEXT_PUBLIC_REGISTRY_URL` (default: `https://crdg-registry.vercel.app`),
   see `lib/config.ts`.
 
-## Regenerating from vernalis-rdv
+## Regenerating loniar from vernalis-rdv
 
 ```bash
 python3 build-theme.py ~/Sites/vernalis-rdv/resources/css/app.css
@@ -74,7 +118,8 @@ pnpm build
 
 The registry differs from vernalis-rdv on purpose in a few places. `build-components.py` applies those
 changes on each run (`portable` and `PATCHES`) and skips the components that import Inertia. Fix a
-component there or in vernalis-rdv: the script rewrites `registry/crdg/`.
+component there or in vernalis-rdv: the script rewrites `registry/crdg/`. It leaves `registry/app/`
+alone, which is written by hand.
 
 A new item needs an example (`examples/{name}.tsx` + `examples/index.tsx`) to get a preview;
 without one, its page only shows the source.

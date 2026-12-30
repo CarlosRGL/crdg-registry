@@ -44,11 +44,8 @@ item = {
     },
 }
 
-registry = {
-    "$schema": "https://ui.shadcn.com/schema/registry.json",
-    "name": "crdg",
-    "homepage": "https://github.com/CarlosRGL/crdg-registry",
-    "items": [item],
-}
+# The rest of the file stays, `include` above all: it brings in registry/app, which is written by hand.
+registry = json.load(open('registry.json'))
+registry['items'] = [item]
 json.dump(registry, open('registry.json', 'w'), ensure_ascii=False, indent=2)
 print(len(light), 'light', len(dark), 'dark', len(theme), 'theme')

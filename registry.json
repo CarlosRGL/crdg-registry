@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "crdg",
   "homepage": "https://github.com/CarlosRGL/crdg-registry",
+  "include": [
+    "registry/app/registry.json"
+  ],
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",

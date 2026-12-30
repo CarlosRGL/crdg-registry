@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stable-label",
+  "title": "Stable label",
+  "description": "A text that changes without moving what sits next to it: Copy then Copied, or a month between its two arrows.",
+  "files": [
+    {
+      "path": "registry/app/stable-label.tsx",
+      "content": "import { cn } from '@/lib/utils';\n\n/**\n * Shows `current` at the width of the widest of `labels`. A button whose text\n * changes (Copy, then Copied) keeps its size, and so does a month between its\n * two arrows: what sits next to it stays put.\n */\nexport function StableLabel({\n    labels,\n    current,\n    className,\n}: {\n    /** Every text that can take this place. */\n    labels: string[];\n    current: string;\n    className?: string;\n}) {\n    return (\n        <span className={cn('inline-grid justify-items-center', className)}>\n            {/* `current` shows even when it is missing from `labels`. */}\n            {[...new Set([...labels, current])].map((label) => (\n                <span\n                    key={label}\n                    className={cn(\n                        '[grid-area:1/1]',\n                        label !== current && 'invisible',\n                    )}\n                >\n                    {label}\n                </span>\n            ))}\n        </span>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/crdg/stable-label.tsx"
+    }
+  ],
+  "categories": [
+    "app"
+  ],
+  "type": "registry:component"
+}

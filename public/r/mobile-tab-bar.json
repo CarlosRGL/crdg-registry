@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mobile-tab-bar",
+  "title": "Mobile tab bar",
+  "description": "Navigation at the bottom of the screen on phones, with a count on a tab. It leaves the iPhone home indicator free and works with the link of any router.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/app/mobile-tab-bar.tsx",
+      "content": "import type { LucideIcon } from 'lucide-react';\nimport { cloneElement } from 'react';\nimport type { ComponentProps, ReactElement, ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/**\n * Navigation within reach of the thumb, on phones only: it leaves from `md` up,\n * where a sidebar has room. Leave space under the page, or its end stays behind\n * the bar: `pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0`.\n */\nexport function MobileTabBar({\n    label,\n    className,\n    children,\n}: {\n    /** Names the navigation for screen readers. */\n    label: string;\n    className?: string;\n    /** The `MobileTab`s, five at most. */\n    children: ReactNode;\n}) {\n    return (\n        <nav\n            data-slot=\"mobile-tab-bar\"\n            aria-label={label}\n            className={cn(\n                'fixed inset-x-0 bottom-0 z-40 border-t bg-background/90 pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] backdrop-blur-md md:hidden print:hidden',\n                className,\n            )}\n        >\n            <ul className=\"flex\">{children}</ul>\n        </nav>\n    );\n}\n\nexport function MobileTab({\n    icon: Icon,\n    label,\n    active = false,\n    badge = 0,\n    badgeLabel,\n    render,\n    className,\n    ...props\n}: Omit<ComponentProps<'button'>, 'children'> & {\n    icon: LucideIcon;\n    label: string;\n    /** The page on screen, its sub-pages included. */\n    active?: boolean;\n    /** A count next to the icon. Nothing at 0. */\n    badge?: number;\n    /** What the count is, for screen readers: \"3 transactions to sort\". */\n    badgeLabel?: string;\n    /** The link of your router: `<Link href=\"/budget\" />`. Without it, a button. */\n    render?: ReactElement<{ className?: string }>;\n}) {\n    const tab = {\n        ...props,\n        'data-slot': 'mobile-tab',\n        'aria-current': active ? ('page' as const) : undefined,\n        className: cn(\n            // A long press neither selects the label nor opens the preview of\n            // the link. The press shows as a slight shrink.\n            'relative flex min-h-12 min-w-0 flex-1 touch-manipulation flex-col items-center justify-center gap-0.5 px-1 pt-2 pb-1 text-[0.6875rem] font-medium outline-current transition-[color,scale] duration-150 ease-out select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:-outline-offset-4 active:scale-[0.97]',\n            active ? 'text-foreground' : 'text-muted-foreground',\n            className,\n            render?.props.className,\n        ),\n        children: (\n            <>\n                <Icon aria-hidden className=\"size-5\" />\n                <span className=\"max-w-full truncate\">{label}</span>\n                {badge > 0 && (\n                    <span\n                        data-slot=\"mobile-tab-badge\"\n                        aria-hidden={badgeLabel ? true : undefined}\n                        className=\"absolute top-0.5 left-1/2 ml-1 min-w-4 rounded-full bg-primary px-1 text-center text-[0.625rem] leading-4 text-primary-foreground tabular-nums\"\n                    >\n                        {badge > 99 ? '99+' : badge}\n                    </span>\n                )}\n                {badge > 0 && badgeLabel && (\n                    <span className=\"sr-only\">{badgeLabel}</span>\n                )}\n            </>\n        ),\n    };\n\n    return (\n        <li className=\"flex min-w-0 flex-1\">\n            {render ? (\n                cloneElement(render, tab)\n            ) : (\n                <button type=\"button\" {...tab} />\n            )}\n        </li>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/crdg/mobile-tab-bar.tsx"
+    }
+  ],
+  "docs": "Leave room under your pages: `pb-[calc(4rem+env(safe-area-inset-bottom))]` and `md:pb-0`.",
+  "categories": [
+    "app"
+  ],
+  "type": "registry:component"
+}

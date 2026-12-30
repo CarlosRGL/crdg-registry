@@ -9,7 +9,7 @@ export function HomeActions() {
             <Button nativeButton={false} render={<Link href="/installation" />}>
                 Install
             </Button>
-            <Button variant="outline" nativeButton={false} render={<Link href="/docs/button" />}>
+            <Button variant="outline" nativeButton={false} render={<Link href="/docs/page-states" />}>
                 Browse components
             </Button>
         </div>

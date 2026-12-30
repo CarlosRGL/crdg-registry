@@ -22,7 +22,7 @@ export function SiteHeader() {
                     <Button variant="ghost" size="sm" className="max-sm:hidden" nativeButton={false} render={<Link href="/installation" />}>
                         Installation
                     </Button>
-                    <Button variant="ghost" size="sm" className="max-sm:hidden" nativeButton={false} render={<Link href="/docs/button" />}>
+                    <Button variant="ghost" size="sm" className="max-sm:hidden" nativeButton={false} render={<Link href="/docs/page-states" />}>
                         Components
                     </Button>
                     <Button

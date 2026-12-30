@@ -1,0 +1,115 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "page-states",
+      "type": "registry:component",
+      "title": "Empty and error states",
+      "description": "What a page or a list shows when it is empty, and when it could not be loaded. The retry button shows it is working and keeps its width.",
+      "categories": ["app"],
+      "docs": "Uses the `Button` of your project. Write the retry texts once, in a component of your app that calls `LoadError`.",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "empty-state.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/empty-state.tsx"
+        },
+        {
+          "path": "load-error.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/load-error.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mobile-tab-bar",
+      "type": "registry:component",
+      "title": "Mobile tab bar",
+      "description": "Navigation at the bottom of the screen on phones, with a count on a tab. It leaves the iPhone home indicator free and works with the link of any router.",
+      "categories": ["app"],
+      "docs": "Leave room under your pages: `pb-[calc(4rem+env(safe-area-inset-bottom))]` and `md:pb-0`.",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "mobile-tab-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/mobile-tab-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "money",
+      "type": "registry:component",
+      "title": "Money",
+      "description": "Writes amounts in cents in the language of the reader, and reads what a person types or pastes, sums included.",
+      "categories": ["app"],
+      "docs": "Set the language and the currency once, in a component of your app that calls `Money`. The colors are `--negative` and `--positive` in your CSS.",
+      "cssVars": {
+        "theme": {
+          "color-negative": "var(--negative)",
+          "color-positive": "var(--positive)"
+        },
+        "light": {
+          "negative": "oklch(0.565 0.24 27.325)",
+          "positive": "oklch(0.508 0.118 165.612)"
+        },
+        "dark": {
+          "negative": "oklch(0.704 0.191 22.216)",
+          "positive": "oklch(0.765 0.177 163.223)"
+        }
+      },
+      "files": [
+        {
+          "path": "money.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/money.tsx"
+        },
+        {
+          "path": "lib/money.ts",
+          "type": "registry:lib",
+          "target": "@lib/crdg/money.ts"
+        }
+      ]
+    },
+    {
+      "name": "spending-dots",
+      "type": "registry:component",
+      "title": "Spending dots",
+      "description": "The spending of a month, one column of dots per day. Each dot is worth the same round amount, written under the chart, and one large bill does not flatten the other days.",
+      "categories": ["app"],
+      "docs": "The colors are `--series-2` for the days that stand out and `--series-other` for the rest, in your CSS.",
+      "cssVars": {
+        "light": {
+          "series-2": "#eb6834",
+          "series-other": "#8f8e87"
+        },
+        "dark": {
+          "series-2": "#d95926",
+          "series-other": "#7a7973"
+        }
+      },
+      "files": [
+        {
+          "path": "spending-dots.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/spending-dots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stable-label",
+      "type": "registry:component",
+      "title": "Stable label",
+      "description": "A text that changes without moving what sits next to it: Copy then Copied, or a month between its two arrows.",
+      "categories": ["app"],
+      "files": [
+        {
+          "path": "stable-label.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/stable-label.tsx"
+        }
+      ]
+    }
+  ]
+}

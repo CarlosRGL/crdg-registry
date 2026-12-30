@@ -6,7 +6,7 @@ import { categories, titleOf } from '@/lib/registry';
 import { cn } from '@/lib/utils';
 
 const GUIDES = [
-    { href: '/', label: 'Loniar theme' },
+    { href: '/', label: 'Introduction' },
     { href: '/installation', label: 'Installation' },
 ];
 

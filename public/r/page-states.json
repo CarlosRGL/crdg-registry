@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-states",
+  "title": "Empty and error states",
+  "description": "What a page or a list shows when it is empty, and when it could not be loaded. The retry button shows it is working and keeps its width.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/app/empty-state.tsx",
+      "content": "import type { LucideIcon } from 'lucide-react';\nimport type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/** What a page or a list shows when it has nothing to show. */\nexport function EmptyState({\n    icon: Icon,\n    title,\n    description,\n    action,\n    bare = false,\n    role,\n    className,\n}: {\n    icon?: LucideIcon;\n    /** What is missing, in one sentence. */\n    title: ReactNode;\n    /** What will be shown here, or how to fill it. */\n    description?: ReactNode;\n    /** The button, when there is something to do. */\n    action?: ReactNode;\n    /** No frame: inside a card, a list or a table that already has one. */\n    bare?: boolean;\n    role?: 'alert' | 'status';\n    className?: string;\n}) {\n    return (\n        <div\n            role={role}\n            className={cn(\n                'flex flex-col items-center px-6 py-10 text-center [overflow-wrap:anywhere]',\n                !bare && 'rounded-xl border border-dashed',\n                className,\n            )}\n        >\n            {Icon && (\n                <Icon\n                    aria-hidden\n                    className=\"mb-3 size-8 text-muted-foreground\"\n                    strokeWidth={1.5}\n                />\n            )}\n            <p className=\"font-medium\">{title}</p>\n            {description && (\n                <div className=\"mt-1 max-w-md text-sm text-balance text-muted-foreground\">\n                    {description}\n                </div>\n            )}\n            {action && <div className=\"mt-4\">{action}</div>}\n        </div>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/crdg/empty-state.tsx"
+    },
+    {
+      "path": "registry/app/load-error.tsx",
+      "content": "'use client';\n\nimport { CloudOff, RotateCw } from 'lucide-react';\nimport { useState } from 'react';\nimport type { ReactNode } from 'react';\nimport { EmptyState } from '@/components/crdg/empty-state';\nimport { Button } from '@/components/ui/button';\nimport { cn } from '@/lib/utils';\n\n/** What is shown when a page or a list could not be read, with a way to ask again. */\nexport function LoadError({\n    title,\n    description,\n    retryLabel,\n    onRetry,\n    retrying = false,\n    bare,\n    className,\n}: {\n    /** What is missing: \"The shopping list could not be loaded.\" */\n    title: string;\n    /** What to do about it: \"Check your connection, then try again.\" */\n    description?: ReactNode;\n    retryLabel: string;\n    /** Return a promise that resolves once the answer is in, good or bad. */\n    onRetry: () => unknown;\n    /** For a router whose reload returns nothing: true while it runs. */\n    retrying?: boolean;\n    bare?: boolean;\n    className?: string;\n}) {\n    const [waiting, setWaiting] = useState(false);\n    const [attempts, setAttempts] = useState(0);\n    const busy = waiting || retrying;\n\n    const retry = async () => {\n        if (busy) {\n            return;\n        }\n\n        setWaiting(true);\n\n        try {\n            await onRetry();\n        } finally {\n            setWaiting(false);\n            setAttempts((count) => count + 1);\n        }\n    };\n\n    return (\n        <EmptyState\n            role=\"alert\"\n            icon={CloudOff}\n            // A new key replaces the sentence, so that a screen reader says it\n            // again when the new attempt fails too.\n            title={<span key={attempts}>{title}</span>}\n            description={description}\n            bare={bare}\n            className={className}\n            action={\n                <Button\n                    type=\"button\"\n                    variant=\"outline\"\n                    // `disabled` would take the keyboard focus away.\n                    aria-disabled={busy}\n                    className=\"aria-disabled:pointer-events-none aria-disabled:opacity-50\"\n                    onClick={() => void retry()}\n                >\n                    {/* The icon turns in place: the button keeps its width. */}\n                    <RotateCw\n                        aria-hidden\n                        className={cn(\n                            busy && 'animate-spin motion-reduce:animate-none',\n                        )}\n                    />\n                    {retryLabel}\n                </Button>\n            }\n        />\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/crdg/load-error.tsx"
+    }
+  ],
+  "docs": "Uses the `Button` of your project. Write the retry texts once, in a component of your app that calls `LoadError`.",
+  "categories": [
+    "app"
+  ],
+  "type": "registry:component"
+}

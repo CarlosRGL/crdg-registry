@@ -6,7 +6,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
     title: { default: '@crdg — shadcn registry', template: '%s · @crdg' },
-    description: 'The loniar theme and Base UI components for shadcn, ready to install.',
+    description: 'App components that take the colors of your shadcn project, and the loniar theme with its Base UI components.',
 };
 
 // Applies the theme before hydration (same key as @crdg/use-appearance): no flash.

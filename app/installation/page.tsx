@@ -38,8 +38,12 @@ export default function InstallationPage() {
                         <strong className="text-foreground">Tailwind CSS v4</strong> (no <code>tailwind.config.js</code>).
                     </li>
                     <li>
-                        A shadcn project using a <strong className="text-foreground">Base UI</strong> style: <code>&quot;style&quot;: &quot;base-*&quot;</code>{' '}
-                        in <code>components.json</code> (the <code>shadcn init</code> default). Components depend on{' '}
+                        <strong className="text-foreground">A shadcn project.</strong> The app components work with any
+                        style.
+                    </li>
+                    <li>
+                        For loniar, a <strong className="text-foreground">Base UI</strong> style: <code>&quot;style&quot;: &quot;base-*&quot;</code>{' '}
+                        in <code>components.json</code> (the <code>shadcn init</code> default). Its components depend on{' '}
                         <code>@base-ui/react</code>, not Radix.
                     </li>
                 </ul>
@@ -53,7 +57,37 @@ export default function InstallationPage() {
                 <CodeBlock code={componentsJson} lang="json" title="components.json (excerpt)" />
             </Step>
 
-            <Step n={3} title="Install">
+            <Step n={3} title="Install the app components">
+                <p className="text-fg-2">Take the ones you need:</p>
+                <Command value="npx shadcn add @crdg/page-states @crdg/money" />
+                <p className="text-fg-2">
+                    They go to <code>components/crdg</code> and <code>lib/crdg</code>, apart from your own files, and keep
+                    the colors you have. Every text is a prop. Write yours once, in a component of your app:
+                </p>
+                <CodeBlock
+                    title="components/load-error.tsx"
+                    code={`import { LoadError as Base } from '@/components/crdg/load-error';
+import { t } from '@/lib/i18n';
+
+type Props = { title: string; onRetry: () => Promise<unknown> };
+
+export function LoadError(props: Props) {
+    return (
+        <Base
+            description={t('Check your connection, then try again.')}
+            retryLabel={t('Try again')}
+            {...props}
+        />
+    );
+}`}
+                />
+                <p className="text-fg-2">
+                    To update them later, run the same command with <code>--overwrite</code>: it only replaces the files of
+                    the registry.
+                </p>
+            </Step>
+
+            <Step n={4} title="Or install loniar">
                 <p className="text-fg-2">
                     Theme and components in one command. It replaces the colors, type scale and font of your project:
                 </p>
@@ -72,7 +106,7 @@ export default function InstallationPage() {
                 <Command value="npx shadcn add @crdg/use-inertia-toasts" />
             </Step>
 
-            <Step n={4} title="Wire up the theme and toasts">
+            <Step n={5} title="Wire up the loniar theme and toasts">
                 <p className="text-fg-2">
                     <code>initializeTheme()</code> (<code>@crdg/use-appearance</code>) runs when the app starts;{' '}
                     <code>useInertiaToasts()</code> runs once, next to the <code>&lt;Toaster /&gt;</code>.
@@ -98,7 +132,7 @@ function Shell({ children }: { children: React.ReactNode }) {
                 />
             </Step>
 
-            <Step n={5} title="Direct access">
+            <Step n={6} title="Direct access">
                 <p className="text-fg-2">
                     Every item is a public JSON file, readable without any configuration:
                 </p>

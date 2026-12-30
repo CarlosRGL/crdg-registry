@@ -1,4 +1,5 @@
-import registry from '@/registry.json';
+import loniar from '@/registry.json';
+import app from '@/registry/app/registry.json';
 
 export type RegistryFile = { path: string; type: string; target?: string };
 
@@ -7,6 +8,8 @@ export type RegistryItem = {
     type: string;
     title?: string;
     description?: string;
+    /** Shown by the CLI after the installation. */
+    docs?: string;
     dependencies?: string[];
     registryDependencies?: string[];
     files?: RegistryFile[];
@@ -14,20 +17,25 @@ export type RegistryItem = {
 
 export type Category = { slug: string; label: string; items: RegistryItem[] };
 
-export const items = registry.items as RegistryItem[];
-
-const CATEGORIES: { slug: string; label: string; match: (item: RegistryItem) => boolean }[] = [
-    { slug: 'theme', label: 'Theme', match: (i) => i.type === 'registry:theme' },
-    { slug: 'ui', label: 'Components', match: (i) => i.type === 'registry:ui' },
-    { slug: 'states', label: 'States', match: (i) => i.type === 'registry:component' },
-    { slug: 'hooks', label: 'Hooks', match: (i) => i.type === 'registry:hook' },
-];
-
-export const categories: Category[] = CATEGORIES.map(({ slug, label, match }) => ({
-    slug,
-    label,
-    items: items.filter(match),
+/** In registry/app/registry.json, paths start from that folder: `shadcn build` reads them that way. */
+const appItems = (app.items as RegistryItem[]).map((item) => ({
+    ...item,
+    files: item.files?.map((file) => ({ ...file, path: `registry/app/${file.path}` })),
 }));
+
+const loniarItems = loniar.items as RegistryItem[];
+
+export const items: RegistryItem[] = [...appItems, ...loniarItems];
+
+const ofType = (type: string) => loniarItems.filter((item) => item.type === type);
+
+export const categories: Category[] = [
+    { slug: 'app', label: 'App components', items: appItems },
+    { slug: 'theme', label: 'Loniar theme', items: ofType('registry:theme') },
+    { slug: 'ui', label: 'Components', items: ofType('registry:ui') },
+    { slug: 'states', label: 'States', items: ofType('registry:component') },
+    { slug: 'hooks', label: 'Hooks', items: ofType('registry:hook') },
+];
 
 export function getItem(name: string): RegistryItem | undefined {
     return items.find((item) => item.name === name);
