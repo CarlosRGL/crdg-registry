@@ -64,12 +64,14 @@ export function LoadError({
                     variant="outline"
                     // `disabled` would take the keyboard focus away.
                     aria-disabled={busy}
-                    className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
+                    // A finger needs 44 px, whatever the size drawn.
+                    className="relative aria-disabled:pointer-events-none aria-disabled:opacity-50 pointer-coarse:after:absolute pointer-coarse:after:-inset-2"
                     onClick={() => void retry()}
                 >
                     {/* The icon turns in place: the button keeps its width. */}
                     <RotateCw
                         aria-hidden
+                        data-icon="inline-start"
                         className={cn(
                             busy && 'animate-spin motion-reduce:animate-none',
                         )}

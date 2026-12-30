@@ -16,11 +16,13 @@ import dropdownMenu from './dropdown-menu';
 import emptyState from './empty-state';
 import errorState from './error-state';
 import field from './field';
+import formField from './form-field';
 import icon from './icon';
 import input from './input';
 import inputOtp from './input-otp';
 import label from './label';
 import mobileTabBar from './mobile-tab-bar';
+import modal from './modal';
 import money from './money';
 import navigationMenu from './navigation-menu';
 import offlineBanner from './offline-banner';
@@ -49,7 +51,10 @@ import tooltip from './tooltip';
 import useAppearance from './use-appearance';
 import useMobile from './use-mobile';
 
-/** Example by registry item name. The source file of each is examples/{name}.tsx. */
+/**
+ * Example by registry item name. The source file of each is examples/{name}.tsx. The examples of
+ * the templates are not here: a whole page is shown in a window of its own (app/preview).
+ */
 const EXAMPLES: Record<string, ComponentType> = {
     alert,
     'alert-dialog': alertDialog,
@@ -66,11 +71,13 @@ const EXAMPLES: Record<string, ComponentType> = {
     'empty-state': emptyState,
     'error-state': errorState,
     field,
+    'form-field': formField,
     icon,
     input,
     'input-otp': inputOtp,
     label,
     'mobile-tab-bar': mobileTabBar,
+    modal,
     money,
     'navigation-menu': navigationMenu,
     'offline-banner': offlineBanner,

@@ -6,9 +6,13 @@
       "type": "registry:component",
       "title": "Empty and error states",
       "description": "What a page or a list shows when it is empty, and when it could not be loaded. The retry button shows it is working and keeps its width.",
-      "categories": ["app"],
+      "categories": [
+        "app"
+      ],
       "docs": "Uses the `Button` of your project. Write the retry texts once, in a component of your app that calls `LoadError`.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "empty-state.tsx",
@@ -27,9 +31,13 @@
       "type": "registry:component",
       "title": "Mobile tab bar",
       "description": "Navigation at the bottom of the screen on phones, with a count on a tab. It leaves the iPhone home indicator free and works with the link of any router.",
-      "categories": ["app"],
-      "docs": "Leave room under your pages: `pb-[calc(4rem+env(safe-area-inset-bottom))]` and `md:pb-0`.",
-      "dependencies": ["lucide-react"],
+      "categories": [
+        "app"
+      ],
+      "docs": "Leave room under your pages: `pb-[calc(4rem+env(safe-area-inset-bottom))]` and `md:pb-0`. An iPhone gives the height of its home indicator when the viewport meta tag has `viewport-fit=cover`.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "mobile-tab-bar.tsx",
@@ -43,7 +51,9 @@
       "type": "registry:component",
       "title": "Money",
       "description": "Writes amounts in cents in the language of the reader, and reads what a person types or pastes, sums included.",
-      "categories": ["app"],
+      "categories": [
+        "app"
+      ],
       "docs": "Set the language and the currency once, in a component of your app that calls `Money`. The colors are `--negative` and `--positive` in your CSS.",
       "cssVars": {
         "theme": {
@@ -51,12 +61,12 @@
           "color-positive": "var(--positive)"
         },
         "light": {
-          "negative": "oklch(0.565 0.24 27.325)",
-          "positive": "oklch(0.508 0.118 165.612)"
+          "negative": "oklch(0.565 0.23 27.325)",
+          "positive": "oklch(0.508 0.105 165.612)"
         },
         "dark": {
-          "negative": "oklch(0.704 0.191 22.216)",
-          "positive": "oklch(0.765 0.177 163.223)"
+          "negative": "oklch(0.704 0.187 22.216)",
+          "positive": "oklch(0.765 0.164 163.223)"
         }
       },
       "files": [
@@ -77,7 +87,9 @@
       "type": "registry:component",
       "title": "Spending dots",
       "description": "The spending of a month, one column of dots per day. Each dot is worth the same round amount, written under the chart, and one large bill does not flatten the other days.",
-      "categories": ["app"],
+      "categories": [
+        "app"
+      ],
       "docs": "The colors are `--series-2` for the days that stand out and `--series-other` for the rest, in your CSS.",
       "cssVars": {
         "light": {
@@ -102,7 +114,9 @@
       "type": "registry:component",
       "title": "Stable label",
       "description": "A text that changes without moving what sits next to it: Copy then Copied, or a month between its two arrows.",
-      "categories": ["app"],
+      "categories": [
+        "app"
+      ],
       "files": [
         {
           "path": "stable-label.tsx",
@@ -110,6 +124,428 @@
           "target": "@components/crdg/stable-label.tsx"
         }
       ]
+    },
+    {
+      "name": "modal",
+      "type": "registry:component",
+      "title": "Modal",
+      "description": "A window on a computer, a sheet at the bottom of the screen on a phone. It is the dialog element of the browser, so it works with any base.",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "modal.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/modal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:component",
+      "title": "Form field",
+      "description": "A field with its label, its hint and its error, linked for screen readers, and a native select drawn like your inputs.",
+      "categories": [
+        "app"
+      ],
+      "docs": "Uses the `Label` of your project. The color of an error is `--negative` in your CSS.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-negative": "var(--negative)"
+        },
+        "light": {
+          "negative": "oklch(0.565 0.23 27.325)"
+        },
+        "dark": {
+          "negative": "oklch(0.704 0.187 22.216)"
+        }
+      },
+      "files": [
+        {
+          "path": "form-field.tsx",
+          "type": "registry:component",
+          "target": "@components/crdg/form-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App shell",
+      "description": "A sidebar, and the page as a sheet next to it. On a phone, the first pages move to a tab bar and the rest opens from below.",
+      "categories": [
+        "template"
+      ],
+      "docs": "Give it the link of your router: `link={Link}`. The badge takes `--warning` from your CSS. An iPhone gives the size of its notch and its home indicator when the viewport meta tag has `viewport-fit=cover`.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@crdg/mobile-tab-bar",
+        "@crdg/modal"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "warning": "oklch(0.52 0.12 62)"
+        },
+        "dark": {
+          "warning": "oklch(0.78 0.13 78)"
+        }
+      },
+      "files": [
+        {
+          "path": "templates/app-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/app-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "type": "registry:block",
+      "title": "Dashboard",
+      "description": "A month of spending: the total against the month before, what needs someone, what is left in each budget, and the next payments.",
+      "categories": [
+        "template"
+      ],
+      "docs": "Uses the `Button` of your project. The language and the currency are at the top of the file.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@crdg/page-states",
+        "@crdg/money",
+        "@crdg/spending-dots",
+        "@crdg/stable-label"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "warning": "oklch(0.52 0.12 62)"
+        },
+        "dark": {
+          "warning": "oklch(0.78 0.13 78)"
+        }
+      },
+      "files": [
+        {
+          "path": "templates/dashboard.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/dashboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "transactions",
+      "type": "registry:block",
+      "title": "Transactions",
+      "description": "A long list grouped by day, with a search, filters and a category to choose on each row. The form that adds one comes with it.",
+      "categories": [
+        "template"
+      ],
+      "docs": "Uses the `Button`, `Input` and `Label` of your project. The language and the currency are at the top of the two files.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@crdg/page-states",
+        "@crdg/money",
+        "@crdg/form-field",
+        "@crdg/modal",
+        "@crdg/stable-label"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "warning": "oklch(0.52 0.12 62)"
+        },
+        "dark": {
+          "warning": "oklch(0.78 0.13 78)"
+        }
+      },
+      "files": [
+        {
+          "path": "templates/transactions.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/transactions.tsx"
+        },
+        {
+          "path": "templates/add-transaction.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/add-transaction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "Settings",
+      "description": "The settings of an account in groups, with a bar that comes when there is something to save. Deleting the account asks for its email address first.",
+      "categories": [
+        "template"
+      ],
+      "docs": "Uses the `Button`, `Input` and `Label` of your project.",
+      "registryDependencies": [
+        "@crdg/page-states",
+        "@crdg/money",
+        "@crdg/form-field",
+        "@crdg/modal",
+        "@crdg/stable-label"
+      ],
+      "files": [
+        {
+          "path": "templates/settings.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "An email address and a password, with the reason when they are refused.",
+      "categories": [
+        "template"
+      ],
+      "docs": "Uses the `Button`, `Input` and `Label` of your project. `onSignIn` returns the reason when it is refused.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@crdg/form-field",
+        "@crdg/stable-label"
+      ],
+      "files": [
+        {
+          "path": "templates/sign-in.tsx",
+          "type": "registry:component",
+          "target": "@components/templates/sign-in.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tramontane",
+      "type": "registry:theme",
+      "title": "Tramontane",
+      "description": "White pages on a pale ground, cool greys, one cobalt accent, Geist. Light and dark.",
+      "categories": [
+        "theme"
+      ],
+      "registryDependencies": [
+        "font-geist"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-border": "var(--border)",
+          "color-border-strong": "var(--border-strong)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-series-2": "var(--series-2)",
+          "color-series-other": "var(--series-other)",
+          "color-positive": "var(--positive)",
+          "color-negative": "var(--negative)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)",
+          "color-success-soft": "var(--success-soft)",
+          "color-warning-soft": "var(--warning-soft)",
+          "color-info-soft": "var(--info-soft)",
+          "color-destructive-soft": "var(--destructive-soft)",
+          "color-fg-2": "var(--fg-2)",
+          "color-surface-2": "var(--surface-2)",
+          "color-surface-3": "var(--surface-3)",
+          "color-overlay": "var(--overlay)",
+          "radius-sm": "calc(var(--radius) * 0.6)",
+          "radius-md": "calc(var(--radius) * 0.8)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) * 1.4)",
+          "radius-2xl": "calc(var(--radius) * 1.8)",
+          "font-sans": "'Geist Variable', ui-sans-serif, system-ui, sans-serif",
+          "font-heading": "'Geist Variable', ui-sans-serif, system-ui, sans-serif",
+          "text-2xs": "0.6875rem",
+          "text-2xs--line-height": "1rem",
+          "text-meta": "0.8125rem",
+          "text-meta--line-height": "1.125rem",
+          "spacing-control-xs": "1.5rem",
+          "spacing-control-sm": "1.75rem",
+          "spacing-control-md": "2rem",
+          "spacing-control-lg": "2.5rem",
+          "spacing-row": "2.75rem",
+          "shadow-xs": "0 1px 2px 0 rgb(20 22 40 / 0.05)",
+          "shadow-sm": "0 1px 2px 0 rgb(20 22 40 / 0.06), 0 1px 3px -1px rgb(20 22 40 / 0.05)",
+          "shadow-md": "0 10px 28px -8px rgb(20 22 40 / 0.16), 0 2px 6px -2px rgb(20 22 40 / 0.07)",
+          "shadow-lg": "0 18px 44px -12px rgb(20 22 40 / 0.24), 0 3px 8px -3px rgb(20 22 40 / 0.08)",
+          "shadow-card": "var(--elevation-card)",
+          "shadow-pop": "var(--elevation-pop)",
+          "ease-gr8r": "var(--ease)",
+          "ease-drawer": "var(--ease-drawer)"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.21 0.015 275)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.21 0.015 275)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.21 0.015 275)",
+          "primary": "oklch(0.51 0.195 268)",
+          "primary-foreground": "oklch(1 0 0)",
+          "secondary": "oklch(0.955 0.006 275)",
+          "secondary-foreground": "oklch(0.21 0.015 275)",
+          "muted": "oklch(0.967 0.004 275)",
+          "muted-foreground": "oklch(0.525 0.018 275)",
+          "accent": "oklch(0.955 0.006 275)",
+          "accent-foreground": "oklch(0.21 0.015 275)",
+          "destructive": "oklch(0.55 0.21 27)",
+          "destructive-foreground": "oklch(1 0 0)",
+          "border": "oklch(0.92 0.005 275)",
+          "border-strong": "oklch(0.87 0.008 275)",
+          "input": "oklch(0.885 0.007 275)",
+          "ring": "oklch(0.51 0.195 268)",
+          "radius": "0.625rem",
+          "sidebar": "oklch(0.97 0.004 280)",
+          "sidebar-foreground": "oklch(0.21 0.015 275)",
+          "sidebar-primary": "oklch(0.51 0.195 268)",
+          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-accent": "oklch(0.938 0.007 278)",
+          "sidebar-accent-foreground": "oklch(0.21 0.015 275)",
+          "sidebar-border": "oklch(0.92 0.005 275)",
+          "sidebar-ring": "oklch(0.51 0.195 268)",
+          "chart-1": "#2a78d6",
+          "chart-2": "#eb6834",
+          "chart-3": "#1baf7a",
+          "chart-4": "#eda100",
+          "chart-5": "#6250d6",
+          "series-2": "#eb6834",
+          "series-other": "oklch(0.65 0.012 275)",
+          "positive": "oklch(0.508 0.105 165.612)",
+          "negative": "oklch(0.55 0.21 27)",
+          "success": "oklch(0.508 0.105 165.612)",
+          "warning": "oklch(0.52 0.12 62)",
+          "info": "oklch(0.51 0.12 245)",
+          "success-soft": "color-mix(in srgb, var(--success) 10%, transparent)",
+          "warning-soft": "color-mix(in srgb, var(--warning) 10%, transparent)",
+          "info-soft": "color-mix(in srgb, var(--info) 10%, transparent)",
+          "destructive-soft": "color-mix(in srgb, var(--destructive) 10%, transparent)",
+          "fg-2": "oklch(0.4 0.018 275)",
+          "surface-2": "oklch(0.98 0.003 275)",
+          "surface-3": "oklch(0.955 0.006 275)",
+          "overlay": "rgb(18 20 34 / 0.3)",
+          "elevation-card": "0 0 0 1px var(--border)",
+          "elevation-pop": "0 12px 32px -8px rgb(20 22 40 / 0.16), 0 2px 6px -2px rgb(20 22 40 / 0.06), 0 0 0 1px var(--border)",
+          "ease": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "dur": "140ms"
+        },
+        "dark": {
+          "background": "oklch(0.2 0.007 275)",
+          "foreground": "oklch(0.95 0.005 275)",
+          "card": "oklch(0.225 0.008 275)",
+          "card-foreground": "oklch(0.95 0.005 275)",
+          "popover": "oklch(0.235 0.008 275)",
+          "popover-foreground": "oklch(0.95 0.005 275)",
+          "primary": "oklch(0.71 0.135 270)",
+          "primary-foreground": "oklch(0.18 0.02 275)",
+          "secondary": "oklch(0.285 0.01 275)",
+          "secondary-foreground": "oklch(0.95 0.005 275)",
+          "muted": "oklch(0.265 0.009 275)",
+          "muted-foreground": "oklch(0.72 0.014 275)",
+          "accent": "oklch(0.285 0.01 275)",
+          "accent-foreground": "oklch(0.95 0.005 275)",
+          "destructive": "oklch(0.7 0.17 24)",
+          "destructive-foreground": "oklch(0.18 0.02 275)",
+          "border": "oklch(0.285 0.01 275)",
+          "border-strong": "oklch(0.36 0.012 275)",
+          "input": "oklch(0.34 0.012 275)",
+          "ring": "oklch(0.71 0.135 270)",
+          "sidebar": "oklch(0.16 0.006 275)",
+          "sidebar-foreground": "oklch(0.95 0.005 275)",
+          "sidebar-primary": "oklch(0.71 0.135 270)",
+          "sidebar-primary-foreground": "oklch(0.18 0.02 275)",
+          "sidebar-accent": "oklch(0.235 0.008 275)",
+          "sidebar-accent-foreground": "oklch(0.95 0.005 275)",
+          "sidebar-border": "oklch(0.285 0.01 275)",
+          "sidebar-ring": "oklch(0.71 0.135 270)",
+          "chart-1": "#3987e5",
+          "chart-2": "#d95926",
+          "chart-3": "#199e70",
+          "chart-4": "#c98500",
+          "chart-5": "#9085e9",
+          "series-2": "#d95926",
+          "series-other": "oklch(0.57 0.012 275)",
+          "positive": "oklch(0.765 0.15 163)",
+          "negative": "oklch(0.7 0.17 24)",
+          "success": "oklch(0.765 0.15 163)",
+          "warning": "oklch(0.78 0.13 78)",
+          "info": "oklch(0.74 0.11 245)",
+          "fg-2": "oklch(0.82 0.01 275)",
+          "surface-2": "oklch(0.235 0.008 275)",
+          "surface-3": "oklch(0.285 0.01 275)",
+          "overlay": "rgb(0 0 0 / 0.55)",
+          "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
+        }
+      },
+      "css": {
+        "@media (prefers-contrast: more)": {
+          ":root": {
+            "--border": "oklch(0.63 0.012 275)",
+            "--border-strong": "oklch(0.54 0.014 275)",
+            "--input": "oklch(0.58 0.014 275)",
+            "--sidebar-border": "oklch(0.63 0.012 275)",
+            "--muted-foreground": "oklch(0.4 0.018 275)"
+          },
+          ".dark": {
+            "--border": "oklch(0.54 0.014 275)",
+            "--border-strong": "oklch(0.64 0.014 275)",
+            "--input": "oklch(0.58 0.014 275)",
+            "--sidebar-border": "oklch(0.54 0.014 275)",
+            "--muted-foreground": "oklch(0.86 0.01 275)"
+          }
+        }
+      }
     }
   ]
 }

@@ -18,6 +18,7 @@
       "@/components/ui": ["./registry/crdg/ui"],
       "@/components/ui/*": ["./registry/crdg/ui/*"],
       "@/components/states/*": ["./registry/crdg/states/*"],
+      "@/components/templates/*": ["./registry/app/templates/*"],
       "@/components/crdg/*": ["./registry/app/*"],
       "@/lib/crdg/*": ["./registry/app/lib/*"],
       "@/hooks/*": ["./registry/crdg/hooks/*"],

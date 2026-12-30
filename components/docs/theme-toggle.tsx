@@ -20,8 +20,13 @@ export function ThemeToggle() {
         <Button
             variant="ghost"
             size="icon-sm"
-            aria-label="Toggle light/dark theme"
-            onClick={() => updateAppearance(document.documentElement.classList.contains('dark') ? 'light' : 'dark')}
+            className="relative pointer-coarse:after:absolute pointer-coarse:after:-inset-2"
+            aria-label="Switch between light and dark"
+            onClick={() => {
+                updateAppearance(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+                // The script of the page (app/layout.tsx) applies it at once, as in the previews.
+                window.dispatchEvent(new Event('storage'));
+            }}
         >
             <SunIcon className="hidden dark:block" />
             <MoonIcon className="dark:hidden" />

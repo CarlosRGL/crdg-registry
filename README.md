@@ -1,29 +1,72 @@
 # @crdg — shadcn registry
 
-A shadcn registry in two parts:
+Parts of my own apps, shared as a shadcn registry:
 
-- **App components**, from my own apps: empty and failed pages, a tab bar for phones, amounts, a
-  spending chart. They work in any shadcn project (Radix, Base UI or UI SDK) and take its colors.
-- **Loniar**, a complete theme with its Base UI components.
+- **Page templates**: an app shell, a dashboard, a list of transactions, settings, a sign-in page.
+- **App components**, which the templates use: empty and failed pages, a tab bar for phones, a modal,
+  form fields, amounts, a spending chart.
+- **Two themes**, Tramontane and Loniar, in light and dark.
+- **Loniar components**: Base UI components drawn for dense admin screens.
 
-One Next.js site on Vercel serves the documentation and the registry items (`/r/{name}.json`).
-Both parts need Tailwind v4.
+The templates and the app components work in any shadcn project (Radix, Base UI or UI SDK) and take
+its colors. The Loniar components need Base UI. All of it needs Tailwind v4.
+
+[ui.carlosrgl.com](https://ui.carlosrgl.com) serves the documentation, a live preview of each template
+and the registry items (`/r/{name}.json`). It is one Next.js site on Vercel.
 
 ```json
 // components.json
-"registries": { "@crdg": "https://crdg-registry.vercel.app/r/{name}.json" }
+"registries": { "@crdg": "https://ui.carlosrgl.com/r/{name}.json" }
 ```
+
+## Page templates
+
+```bash
+npx shadcn add @crdg/app-shell @crdg/dashboard
+```
+
+| Item | What it gives |
+|---|---|
+| `app-shell` | A sidebar with the page as a sheet next to it, and a tab bar on phones |
+| `dashboard` | A month of spending: total, tasks, budgets, next payments |
+| `transactions` | A long list by day, with a search, filters and categories, and the form that adds one |
+| `settings` | Groups of settings, a save bar that comes when something changed, an account deletion |
+| `sign-in` | An email address and a password, with the reason when they are refused |
+
+The files go to `components/templates/`, and the pieces they share to `components/crdg/`. A template
+is a starting point. Rename its fields, write its texts in your language, drop the parts you do not
+need. Once you have changed one, do not run its command again with `--overwrite`: your version would
+be replaced.
+
+A page takes its data and its functions as props. Without data it shows its loading state, with
+`error` a retry button, with an empty list what to do first:
+
+```tsx
+<Transactions
+    transactions={transactions} // the most recent first, nothing while they load
+    error={hasFailed}
+    categories={categories}
+    today="2026-12-30"
+    onSort={saveCategory}
+    onAdd={openForm}
+    onRetry={reload}
+/>
+```
+
+The columns follow the width of the page (container queries), so a template fits next to any sidebar.
 
 ## App components
 
 ```bash
-npx shadcn add @crdg/page-states @crdg/mobile-tab-bar @crdg/money @crdg/spending-dots @crdg/stable-label
+npx shadcn add @crdg/page-states @crdg/money
 ```
 
 | Item | What it gives |
 |---|---|
 | `page-states` | `EmptyState`, and `LoadError` with a retry button that shows it is working |
 | `mobile-tab-bar` | Navigation at the bottom of the screen on phones, with a count on a tab |
+| `modal` | A window on a computer, a sheet on a phone, made with the browser's own `dialog` |
+| `form-field` | A field with its label, hint and error, and a native select drawn like your inputs |
 | `money` | `Money`, plus functions that write, read and add up amounts in cents |
 | `spending-dots` | The spending of a month in dots, each worth the same round amount |
 | `stable-label` | A text that changes without moving what sits next to it |
@@ -44,9 +87,25 @@ export function Money(props: { cents: number; positive?: boolean; plain?: boolea
 }
 ```
 
-`money` and `spending-dots` add the colors they use to your CSS (`--negative`, `--positive`,
+Some items add the colors they use to your CSS (`--negative`, `--positive`, `--warning`,
 `--series-2`, `--series-other`) and keep yours if you already have them. Text colors reach 4.5:1 and
 dots 3:1 on a card, in light and dark.
+
+## Tramontane
+
+```bash
+npx shadcn add @crdg/tramontane
+```
+
+A white page on a pale ground, cool greys, one cobalt accent, and the Geist font. It replaces the
+colors, corners, shadows and font of your project, and leaves Tailwind's type scale alone. The app
+components and the templates were drawn with it.
+
+- **Control heights.** `h-control-xs|sm|md|lg` (24 / 28 / 32 / 40px at the default text size).
+- **Status colors.** `success`, `warning`, `info` and `destructive`, each with a `-soft` tint.
+- **Contrast.** Text reaches 4.5:1. A field border has 1.4:1 on white, below the 3:1 of WCAG 1.4.11,
+  as in shadcn's own themes. For people who ask their system for more contrast, borders go above 3:1
+  and secondary text above 7:1.
 
 ## Loniar
 
@@ -98,15 +157,18 @@ pnpm build   # theme CSS + shadcn build (→ public/r) + next build
 pnpm test    # reading and writing amounts
 ```
 
-- `registry/app/` holds the app components and their own `registry.json`; `registry.json` and
-  `registry/crdg/` hold loniar. The showcase imports these files through aliases
+- `registry/app/` holds the app components, the templates, Tramontane and their own `registry.json`;
+  `registry.json` and `registry/crdg/` hold Loniar. The showcase imports these files through aliases
   (`@/components/crdg/*` → `registry/app/*`, `@/components/ui/*` → `registry/crdg/ui/*`, same for
-  `states/` and `hooks/`), so it shows exactly what is distributed.
-- `app/theme.css` is generated from the `loniar-theme` item by `scripts/theme-css.mjs` (not committed).
+  `templates/`, `states/` and `hooks/`), so it shows exactly what is distributed.
+- `app/theme.css` is generated from the two themes by `scripts/theme-css.mjs` (not committed).
+  Tramontane is the default of the site, Loniar applies under `data-theme="loniar"`.
 - One example per item in `examples/{name}.tsx`, registered in `examples/index.tsx`; the
   "Code" tab shows that file, the "Source" tab shows the registry file.
-- The public URL comes from `NEXT_PUBLIC_REGISTRY_URL` (default: `https://crdg-registry.vercel.app`),
-  see `lib/config.ts`.
+- A template is shown in a window of its own: `app/preview/` with the data of a made-up household
+  (`components/preview/`). A new one needs its page in `components/preview/pages.tsx`.
+- The public URL comes from `NEXT_PUBLIC_REGISTRY_URL` (default: `https://ui.carlosrgl.com`), see
+  `lib/config.ts`. The first address, `crdg-registry.vercel.app`, still answers.
 
 ## Regenerating loniar from vernalis-rdv
 
@@ -121,5 +183,5 @@ changes on each run (`portable` and `PATCHES`) and skips the components that imp
 component there or in vernalis-rdv: the script rewrites `registry/crdg/`. It leaves `registry/app/`
 alone, which is written by hand.
 
-A new item needs an example (`examples/{name}.tsx` + `examples/index.tsx`) to get a preview;
+A new component needs an example (`examples/{name}.tsx` + `examples/index.tsx`) to get a preview;
 without one, its page only shows the source.

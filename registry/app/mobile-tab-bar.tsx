@@ -68,13 +68,25 @@ export function MobileTab({
         ),
         children: (
             <>
-                <Icon aria-hidden className="size-5" />
-                <span className="max-w-full truncate">{label}</span>
+                {/* The open page is not told by its color alone: its line is thicker. */}
+                <Icon
+                    aria-hidden
+                    className="size-5"
+                    strokeWidth={active ? 2.5 : 2}
+                />
+                <span
+                    className={cn(
+                        'max-w-full truncate',
+                        active && 'font-semibold',
+                    )}
+                >
+                    {label}
+                </span>
                 {badge > 0 && (
                     <span
                         data-slot="mobile-tab-badge"
                         aria-hidden={badgeLabel ? true : undefined}
-                        className="absolute top-0.5 left-1/2 ml-1 min-w-4 rounded-full bg-primary px-1 text-center text-[0.625rem] leading-4 text-primary-foreground tabular-nums"
+                        className="absolute start-1/2 top-0.5 ms-1 min-w-4 rounded-full bg-primary px-1 text-center text-[0.625rem] leading-4 text-primary-foreground tabular-nums"
                     >
                         {badge > 99 ? '99+' : badge}
                     </span>

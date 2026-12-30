@@ -17,12 +17,15 @@ export async function CodeBlock({
 
     return (
         <figure className={cn('overflow-hidden rounded-lg border bg-surface-2', className)}>
-            <div className="flex items-center justify-between border-b py-1 pr-1 pl-3">
-                <figcaption className="font-mono text-xs text-muted-foreground">{title ?? lang}</figcaption>
-                <CopyButton value={code} />
+            <div className="flex items-center justify-between gap-3 border-b py-1 pr-1 pl-3">
+                <figcaption className="min-w-0 font-mono text-xs [overflow-wrap:anywhere] text-muted-foreground">
+                    {title ?? lang}
+                </figcaption>
+                <CopyButton value={code} label={`Copy ${title ?? 'the code'}`} />
             </div>
             <div
-                className="max-h-[32rem] overflow-auto p-3 font-mono text-meta leading-5 [&_pre]:outline-none"
+                // The code takes the keyboard focus, so the arrows scroll it. The ring goes around the whole block.
+                className="max-h-[32rem] overflow-auto overscroll-x-contain rounded-b-lg p-3 font-mono text-meta leading-5 -outline-offset-2 outline-ring has-focus-visible:outline-2 [&_pre]:outline-none"
                 dangerouslySetInnerHTML={{ __html: html }}
             />
         </figure>
@@ -33,11 +36,11 @@ export async function CodeBlock({
 export function Command({ value }: { value: string }) {
     return (
         <div className="flex items-center justify-between gap-2 rounded-lg border bg-surface-2 py-1 pr-1 pl-3 font-mono text-meta">
-            <code className="overflow-x-auto whitespace-nowrap">
+            <code className="min-w-0 [overflow-wrap:anywhere]">
                 <span className="text-muted-foreground select-none">$ </span>
                 {value}
             </code>
-            <CopyButton value={value} />
+            <CopyButton value={value} label="Copy the command" />
         </div>
     );
 }

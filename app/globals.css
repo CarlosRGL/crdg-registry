@@ -6,6 +6,24 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* What `shadcn init` writes in a project, so the previews look as they will there. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  html {
+    scrollbar-gutter: stable;
+    transition: background-color 200ms;
+  }
+  /* The room of the scrollbar darkens like the page when a window opens. */
+  html:has(dialog[open]) {
+    background-color: color-mix(in srgb, var(--background) 60%, black);
+  }
+}
+
 /* Shiki code blocks: dual theme driven by the .dark class. */
 .shiki,
 .shiki span {

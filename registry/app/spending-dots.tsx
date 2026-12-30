@@ -199,7 +199,7 @@ export function SpendingDots({
                 aria-valuenow={read + 1}
                 aria-valuetext={`${dateOf(read)}, ${amountOf(days[read])}`}
                 // A finger slides from one day to the next; up and down still scroll the page.
-                className="relative touch-pan-y rounded-sm outline-offset-4 outline-ring focus-visible:outline-2"
+                className="relative touch-pan-y rounded-sm outline-offset-4 outline-current focus-visible:outline-2"
                 onPointerMove={onPointer}
                 onPointerDown={onPointer}
                 onPointerLeave={() => setActive(undefined)}
@@ -305,7 +305,7 @@ export function SpendingDots({
                 <span className="flex items-baseline gap-1.5">
                     <span
                         aria-hidden
-                        className="size-2 shrink-0 rounded-full"
+                        className="size-2 shrink-0 rounded-full forced-color-adjust-none"
                         style={{ background: 'var(--series-2)' }}
                     />
                     <span>

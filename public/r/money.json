@@ -23,12 +23,12 @@
       "color-positive": "var(--positive)"
     },
     "light": {
-      "negative": "oklch(0.565 0.24 27.325)",
-      "positive": "oklch(0.508 0.118 165.612)"
+      "negative": "oklch(0.565 0.23 27.325)",
+      "positive": "oklch(0.508 0.105 165.612)"
     },
     "dark": {
-      "negative": "oklch(0.704 0.191 22.216)",
-      "positive": "oklch(0.765 0.177 163.223)"
+      "negative": "oklch(0.704 0.187 22.216)",
+      "positive": "oklch(0.765 0.164 163.223)"
     }
   },
   "docs": "Set the language and the currency once, in a component of your app that calls `Money`. The colors are `--negative` and `--positive` in your CSS.",

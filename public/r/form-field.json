@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-field",
+  "title": "Form field",
+  "description": "A field with its label, its hint and its error, linked for screen readers, and a native select drawn like your inputs.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/app/form-field.tsx",
+      "content": "import { ChevronDownIcon } from 'lucide-react';\nimport { useId } from 'react';\nimport type { ComponentProps, ReactNode } from 'react';\nimport { Label } from '@/components/ui/label';\nimport { cn } from '@/lib/utils';\n\nexport type FieldProps = {\n    id: string;\n    'aria-invalid'?: true;\n    'aria-describedby'?: string;\n};\n\n/**\n * A field with its name, a hint and what is wrong with it. The three are linked\n * to the field, so a screen reader says them when the focus gets there.\n */\nexport function FormField({\n    label,\n    hint,\n    error,\n    className,\n    children,\n}: {\n    label: ReactNode;\n    /** How to fill it. It stays while the error shows. */\n    hint?: ReactNode;\n    /** What to correct, in one sentence. */\n    error?: string;\n    className?: string;\n    /** The field: `{(field) => <Input {...field} name=\"email\" />}`. */\n    children: (field: FieldProps) => ReactNode;\n}) {\n    const id = useId();\n    const described = [hint && `${id}-hint`, error && `${id}-error`]\n        .filter(Boolean)\n        .join(' ');\n\n    return (\n        <div\n            data-slot=\"form-field\"\n            className={cn(\n                'flex min-w-0 flex-col gap-1 text-sm [overflow-wrap:anywhere]',\n                className,\n            )}\n        >\n            <Label htmlFor={id} className=\"leading-5\">\n                {label}\n            </Label>\n            {children({\n                id,\n                'aria-invalid': error ? true : undefined,\n                'aria-describedby': described || undefined,\n            })}\n            {hint && (\n                <p id={`${id}-hint`} className=\"text-muted-foreground\">\n                    {hint}\n                </p>\n            )}\n            {error && (\n                <p id={`${id}-error`} className=\"text-negative\">\n                    {error}\n                </p>\n            )}\n        </div>\n    );\n}\n\n/** The list of the browser, drawn like your `Input`. A phone opens its own wheel. */\nexport function NativeSelect({\n    className,\n    children,\n    ...props\n}: ComponentProps<'select'>) {\n    return (\n        <span className=\"relative flex\">\n            <select\n                className={cn(\n                    // 16 px on phones: iOS zooms on a smaller field, and stays zoomed.\n                    'h-[var(--spacing-control-md,2.25rem)] w-full min-w-0 cursor-pointer appearance-none truncate rounded-md border border-input bg-transparent ps-2.5 pe-8 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:*:bg-popover dark:aria-invalid:ring-destructive/40',\n                    className,\n                )}\n                {...props}\n            >\n                {children}\n            </select>\n            <ChevronDownIcon\n                aria-hidden\n                className=\"pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground\"\n            />\n        </span>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/crdg/form-field.tsx"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-negative": "var(--negative)"
+    },
+    "light": {
+      "negative": "oklch(0.565 0.23 27.325)"
+    },
+    "dark": {
+      "negative": "oklch(0.704 0.187 22.216)"
+    }
+  },
+  "docs": "Uses the `Label` of your project. The color of an error is `--negative` in your CSS.",
+  "categories": [
+    "app"
+  ],
+  "type": "registry:component"
+}
