@@ -273,7 +273,10 @@ export function SpendingDots({
                             <span
                                 key={day}
                                 className="absolute -translate-x-1/2"
-                                style={{ left: `${percent(day)}%` }}
+                                // Two digits stay inside when the month ends on a Monday.
+                                style={{
+                                    left: `min(${percent(day)}%, 100% - 1ch)`,
+                                }}
                             >
                                 {day + 1}
                             </span>
