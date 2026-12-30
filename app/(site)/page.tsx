@@ -3,6 +3,7 @@ import { Command } from '@/components/docs/code-block';
 import { HomeActions } from '@/components/docs/home-actions';
 import { TemplatePreview } from '@/components/docs/template-preview';
 import { ThemeSample } from '@/components/docs/theme-sample';
+import { AUTHOR_URL } from '@/lib/config';
 import { categories, items, themes, titleOf } from '@/lib/registry';
 
 const itemsOf = (slug: string) => categories.find((category) => category.slug === slug)!.items;
@@ -46,7 +47,14 @@ export default function HomePage() {
                 </h1>
                 <p className="max-w-[60ch] text-base text-fg-2 text-pretty">
                     Made for my own apps, installed with the shadcn CLI. The templates and the components keep the
-                    colors of your project. The themes bring theirs.
+                    colors of your project. The themes bring theirs. My other projects are on{' '}
+                    <a
+                        href={AUTHOR_URL}
+                        className="rounded-sm text-primary underline underline-offset-4 outline-ring focus-visible:outline-2"
+                    >
+                        carlosrgl.com
+                    </a>
+                    .
                 </p>
                 <HomeActions />
             </header>

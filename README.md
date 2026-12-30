@@ -12,7 +12,8 @@ The templates and the app components work in any shadcn project (Radix, Base UI 
 its colors. The Loniar components need Base UI. All of it needs Tailwind v4.
 
 [ui.carlosrgl.com](https://ui.carlosrgl.com) serves the documentation, a live preview of each template
-and the registry items (`/r/{name}.json`). It is one Next.js site on Vercel.
+and the registry items (`/r/{name}.json`). It is one Next.js site on Vercel. My other projects are on
+[carlosrgl.com](https://www.carlosrgl.com).
 
 ```json
 // components.json

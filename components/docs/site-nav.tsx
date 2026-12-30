@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useId, type ReactNode } from 'react';
-import { REPOSITORY_URL } from '@/lib/config';
+import { AUTHOR_URL, REPOSITORY_URL } from '@/lib/config';
 import { categories, titleOf } from '@/lib/registry';
 import { cn } from '@/lib/utils';
 
@@ -59,10 +59,15 @@ export function SiteNav({ onNavigate }: { onNavigate?: () => void }) {
                         {guide.label}
                     </NavLink>
                 ))}
-                {/* On phones only: the header has no room for it there. */}
+                {/* On phones only: the header has no room for them there. */}
                 <li className="sm:hidden">
                     <a href={REPOSITORY_URL} target="_blank" rel="noreferrer" className={LINK}>
                         GitHub<span className="sr-only"> (in a new tab)</span>
+                    </a>
+                </li>
+                <li className="md:hidden">
+                    <a href={AUTHOR_URL} target="_blank" rel="noopener" className={LINK}>
+                        carlosrgl.com<span className="sr-only"> (in a new tab)</span>
                     </a>
                 </li>
             </NavGroup>

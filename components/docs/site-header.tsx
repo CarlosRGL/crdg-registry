@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { REPOSITORY_URL } from '@/lib/config';
+import { AUTHOR_URL, REPOSITORY_URL } from '@/lib/config';
 import { MobileNav } from './mobile-nav';
 import { ThemePicker } from './theme-picker';
 import { ThemeToggle } from './theme-toggle';
@@ -44,6 +44,15 @@ export function SiteHeader() {
                         render={<a href={REPOSITORY_URL} target="_blank" rel="noreferrer" />}
                     >
                         GitHub<span className="sr-only"> (in a new tab)</span>
+                    </Button>
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        className={`${TOUCH} max-md:hidden`}
+                        nativeButton={false}
+                        render={<a href={AUTHOR_URL} target="_blank" rel="noopener" />}
+                    >
+                        carlosrgl.com<span className="sr-only"> (in a new tab)</span>
                     </Button>
                     <ThemePicker />
                     <ThemeToggle />
