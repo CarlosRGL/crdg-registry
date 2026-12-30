@@ -54,11 +54,20 @@ export default function InstallationPage() {
             </Step>
 
             <Step n={3} title="Install">
-                <p className="text-fg-2">Everything at once — theme and components:</p>
+                <p className="text-fg-2">
+                    Theme and components in one command. It replaces the colors, type scale and font of your project:
+                </p>
                 <Command value="npx shadcn add @crdg/loniar" />
-                <p className="text-fg-2">Or one by one:</p>
-                <Command value="npx shadcn add @crdg/loniar-theme" />
+                <p className="text-fg-2">
+                    The CLI asks before replacing a component you already have. Add <code>--overwrite</code> to accept them
+                    all, for example in a script.
+                </p>
+                <p className="text-fg-2">
+                    Or one by one. A component adds the variables it needs to your CSS and keeps the colors you have:
+                </p>
                 <Command value="npx shadcn add @crdg/button @crdg/empty-state" />
+                <p className="text-fg-2">Add the theme whenever you want the full loniar look:</p>
+                <Command value="npx shadcn add @crdg/loniar-theme" />
                 <p className="text-fg-2">Inertia projects: Laravel flash messages become toasts.</p>
                 <Command value="npx shadcn add @crdg/use-inertia-toasts" />
             </Step>

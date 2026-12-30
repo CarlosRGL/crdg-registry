@@ -134,7 +134,7 @@ export function SlotsSkeleton({
             className={cn('grid grid-cols-3 gap-2', className)}
         >
             {Array.from({ length: slots }, (_, index) => (
-                <Skeleton key={index} className="h-control-sm" />
+                <Skeleton key={index} className="h-(--spacing-control-sm)" />
             ))}
         </SkeletonRegion>
     );

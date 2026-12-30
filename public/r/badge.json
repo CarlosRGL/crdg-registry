@@ -5,9 +5,7 @@
     "@base-ui/react",
     "class-variance-authority"
   ],
-  "registryDependencies": [
-    "utils"
-  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "registry/crdg/ui/badge.tsx",
@@ -15,5 +13,30 @@
       "type": "registry:ui"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "color-success-soft": "var(--success-soft)",
+      "color-warning-soft": "var(--warning-soft)",
+      "color-info-soft": "var(--info-soft)",
+      "color-destructive-soft": "var(--destructive-soft)",
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)",
+      "color-info": "var(--info)"
+    },
+    "light": {
+      "success": "#007b32",
+      "warning": "#a25700",
+      "info": "#1068cc",
+      "success-soft": "color-mix(in srgb, var(--success) 8%, transparent)",
+      "warning-soft": "color-mix(in srgb, var(--warning) 8%, transparent)",
+      "info-soft": "color-mix(in srgb, var(--info) 8%, transparent)",
+      "destructive-soft": "color-mix(in srgb, var(--destructive) 8%, transparent)"
+    },
+    "dark": {
+      "success": "#5cba86",
+      "warning": "#d8a443",
+      "info": "#72a5ea"
+    }
+  },
   "type": "registry:ui"
 }

@@ -4,9 +4,7 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [
-    "utils"
-  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "registry/crdg/ui/skeleton.tsx",
@@ -14,5 +12,16 @@
       "type": "registry:ui"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "color-surface-3": "var(--surface-3)"
+    },
+    "light": {
+      "surface-3": "#eceef6"
+    },
+    "dark": {
+      "surface-3": "#272832"
+    }
+  },
   "type": "registry:ui"
 }

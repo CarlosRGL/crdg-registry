@@ -42,7 +42,7 @@ export function SiteNav({ onNavigate }: { onNavigate?: () => void }) {
             {categories.map((category) => (
                 <div key={category.slug} className="flex flex-col gap-0.5">
                     <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">
-                        {category.label} <span className="text-fg-4">{category.items.length}</span>
+                        {category.label} <span className="font-normal">{category.items.length}</span>
                     </p>
                     {category.items.map((item) => (
                         <NavLink key={item.name} href={`/docs/${item.name}`} onNavigate={onNavigate}>

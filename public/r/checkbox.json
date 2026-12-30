@@ -5,9 +5,7 @@
     "@base-ui/react",
     "lucide-react"
   ],
-  "registryDependencies": [
-    "utils"
-  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "registry/crdg/ui/checkbox.tsx",
@@ -15,5 +13,16 @@
       "type": "registry:ui"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "color-border-strong": "var(--border-strong)"
+    },
+    "light": {
+      "border-strong": "#d2d6e4"
+    },
+    "dark": {
+      "border-strong": "#373946"
+    }
+  },
   "type": "registry:ui"
 }

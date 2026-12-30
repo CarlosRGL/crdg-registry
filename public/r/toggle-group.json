@@ -6,8 +6,7 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@crdg/toggle",
-    "utils"
+    "@crdg/toggle"
   ],
   "files": [
     {

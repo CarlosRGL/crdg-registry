@@ -8,7 +8,7 @@ export default function InputOTPExample() {
 
     return (
         <div className="flex flex-col items-center gap-3">
-            <InputOTP maxLength={6} value={value} onChange={setValue}>
+            <InputOTP aria-label="Code received by SMS" maxLength={6} value={value} onChange={setValue}>
                 <InputOTPGroup>
                     <InputOTPSlot index={0} />
                     <InputOTPSlot index={1} />

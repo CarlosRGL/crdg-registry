@@ -19,9 +19,9 @@ export default function SelectExample() {
     return (
         <div className="flex flex-wrap items-end gap-6">
             <div className="grid gap-2">
-                <Label>Service</Label>
+                <Label htmlFor="service">Service</Label>
                 <Select value={service} onValueChange={setService}>
-                    <SelectTrigger className="w-56">
+                    <SelectTrigger id="service" className="w-56">
                         <SelectValue placeholder="Choose a service" />
                     </SelectTrigger>
                     <SelectContent>
@@ -42,9 +42,9 @@ export default function SelectExample() {
                 </Select>
             </div>
             <div className="grid gap-2">
-                <Label>"toolbar" variant, small</Label>
+                <Label htmlFor="period">"toolbar" variant, small</Label>
                 <Select defaultValue="week">
-                    <SelectTrigger variant="toolbar" size="sm">
+                    <SelectTrigger id="period" variant="toolbar" size="sm">
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

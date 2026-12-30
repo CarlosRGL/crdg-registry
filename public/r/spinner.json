@@ -4,9 +4,7 @@
   "dependencies": [
     "lucide-react"
   ],
-  "registryDependencies": [
-    "utils"
-  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "registry/crdg/ui/spinner.tsx",

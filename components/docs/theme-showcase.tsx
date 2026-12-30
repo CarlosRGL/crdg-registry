@@ -9,13 +9,16 @@ const COLOR_GROUPS: { label: string; tokens: string[] }[] = [
     { label: 'Surfaces', tokens: ['background', 'card', 'popover', 'surface-2', 'surface-3', 'sunken', 'muted', 'accent', 'secondary', 'sidebar'] },
     { label: 'Text', tokens: ['foreground', 'fg-2', 'fg-3', 'fg-4', 'muted-foreground'] },
     { label: 'Accent and borders', tokens: ['primary', 'primary-soft', 'primary-line', 'ring', 'border', 'border-strong', 'input', 'divider'] },
-    { label: 'Statuses', tokens: ['success', 'success-muted', 'warning', 'warning-muted', 'info', 'info-muted', 'destructive', 'destructive-soft'] },
+    { label: 'Statuses', tokens: ['success', 'success-soft', 'warning', 'warning-soft', 'info', 'info-soft', 'destructive', 'destructive-soft'] },
     { label: 'Tones', tokens: Object.keys(cssVars.light).filter((name) => name.startsWith('tone-')) },
 ];
 
 const TEXT_SIZES = Object.keys(cssVars.theme)
     .filter((name) => name.startsWith('text-') && !name.includes('--'))
     .map((name) => name.slice('text-'.length));
+
+// Inline styles read the values, not `var(--text-lg)`: `@theme inline` only writes the variables the CSS itself uses.
+const token = (name: string) => cssVars.theme[name];
 
 const RADII = ['sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'];
 const SHADOWS = ['xs', 'sm', 'md', 'lg', 'xl', 'card', 'pop', 'drag'];
@@ -71,9 +74,9 @@ export function ThemeShowcase() {
                             <span className="w-24 shrink-0 font-mono text-xs text-muted-foreground">
                                 text-{size}
                                 <br />
-                                {cssVars.theme[`text-${size}`]} / {cssVars.theme[`text-${size}--line-height`]}
+                                {token(`text-${size}`)} / {token(`text-${size}--line-height`)}
                             </span>
-                            <span style={{ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` }}>
+                            <span style={{ fontSize: token(`text-${size}`), lineHeight: token(`text-${size}--line-height`) }}>
                                 Book an appointment at city hall
                             </span>
                         </div>
@@ -87,7 +90,7 @@ export function ThemeShowcase() {
                         <div key={radius} className="flex flex-col items-center gap-1.5">
                             <div
                                 className="size-16 border-2 border-primary bg-primary-soft"
-                                style={{ borderRadius: `var(--radius-${radius})` }}
+                                style={{ borderRadius: token(`radius-${radius}`) }}
                             />
                             <span className="font-mono text-xs text-muted-foreground">rounded-{radius}</span>
                         </div>
@@ -95,13 +98,13 @@ export function ThemeShowcase() {
                 </div>
             </Section>
 
-            <Section title="Shadows" description="Warm shadows, tinted with the brown of the neutrals rather than black.">
+            <Section title="Shadows" description="Cool shadows, tinted with the blue-grey of the neutrals rather than black.">
                 <div className="grid grid-cols-2 gap-6 rounded-xl bg-sunken p-6 sm:grid-cols-4">
                     {SHADOWS.map((shadow) => (
                         <div
                             key={shadow}
                             className="flex h-20 items-center justify-center rounded-lg bg-card font-mono text-xs text-muted-foreground"
-                            style={{ boxShadow: `var(--shadow-${shadow})` }}
+                            style={{ boxShadow: token(`shadow-${shadow}`) }}
                         >
                             shadow-{shadow}
                         </div>

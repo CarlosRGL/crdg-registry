@@ -47,5 +47,5 @@
     "@crdg/use-mobile",
     "@crdg/use-appearance"
   ],
-  "type": "registry:item"
+  "type": "registry:theme"
 }

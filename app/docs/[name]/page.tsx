@@ -91,7 +91,7 @@ export default async function ItemPage({ params }: Props) {
                 <Command value={`npx shadcn add @crdg/${item.name}`} />
                 {file?.target && (
                     <p className="text-muted-foreground">
-                        Installed to <code className="font-mono text-xs">{file.target}</code>.
+                        Installed to <code className="font-mono text-xs">{file.target.replace('@', '')}</code>.
                     </p>
                 )}
             </section>
@@ -109,7 +109,7 @@ export default async function ItemPage({ params }: Props) {
                 </section>
             )}
 
-            {item.type === 'registry:item' && (
+            {item.name === 'loniar' && (
                 <section className="space-y-3">
                     <h2 className="text-lg font-semibold">Contents</h2>
                     <p className="text-fg-2">

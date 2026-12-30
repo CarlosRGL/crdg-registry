@@ -267,7 +267,7 @@
     },
     {
       "name": "loniar",
-      "type": "registry:item",
+      "type": "registry:theme",
       "title": "Loniar (theme + components)",
       "registryDependencies": [
         "@crdg/loniar-theme",
@@ -322,9 +322,27 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "@crdg/button",
-        "utils"
+        "@crdg/button"
       ],
+      "cssVars": {
+        "theme": {
+          "color-overlay": "var(--overlay)",
+          "shadow-pop": "var(--elevation-pop)",
+          "ease-gr8r": "var(--ease)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4",
+          "overlay": "rgb(18 20 34 / 0.28)",
+          "elevation-pop": "0 12px 32px -8px rgb(20 22 40 / 0.16), 0 2px 6px -2px rgb(20 22 40 / 0.06), 0 0 0 1px var(--border)",
+          "ease": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "dur": "140ms"
+        },
+        "dark": {
+          "border-strong": "#373946",
+          "overlay": "rgb(0 0 0 / 0.55)",
+          "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/alert-dialog.tsx",
@@ -338,9 +356,35 @@
       "dependencies": [
         "class-variance-authority"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-fg-2": "var(--fg-2)",
+          "color-success-soft": "var(--success-soft)",
+          "color-warning-soft": "var(--warning-soft)",
+          "color-info-soft": "var(--info-soft)",
+          "color-destructive-soft": "var(--destructive-soft)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "#007b32",
+          "warning": "#a25700",
+          "info": "#1068cc",
+          "fg-2": "#464a60",
+          "success-soft": "color-mix(in srgb, var(--success) 8%, transparent)",
+          "warning-soft": "color-mix(in srgb, var(--warning) 8%, transparent)",
+          "info-soft": "color-mix(in srgb, var(--info) 8%, transparent)",
+          "destructive-soft": "color-mix(in srgb, var(--destructive) 8%, transparent)"
+        },
+        "dark": {
+          "success": "#5cba86",
+          "warning": "#d8a443",
+          "info": "#72a5ea",
+          "fg-2": "#b6b9c9"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/alert.tsx",
@@ -354,9 +398,7 @@
       "dependencies": [
         "@base-ui/react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/avatar.tsx",
@@ -371,9 +413,32 @@
         "@base-ui/react",
         "class-variance-authority"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-success-soft": "var(--success-soft)",
+          "color-warning-soft": "var(--warning-soft)",
+          "color-info-soft": "var(--info-soft)",
+          "color-destructive-soft": "var(--destructive-soft)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "#007b32",
+          "warning": "#a25700",
+          "info": "#1068cc",
+          "success-soft": "color-mix(in srgb, var(--success) 8%, transparent)",
+          "warning-soft": "color-mix(in srgb, var(--warning) 8%, transparent)",
+          "info-soft": "color-mix(in srgb, var(--info) 8%, transparent)",
+          "destructive-soft": "color-mix(in srgb, var(--destructive) 8%, transparent)"
+        },
+        "dark": {
+          "success": "#5cba86",
+          "warning": "#d8a443",
+          "info": "#72a5ea"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/badge.tsx",
@@ -388,9 +453,7 @@
         "@base-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/breadcrumb.tsx",
@@ -406,9 +469,29 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@crdg/spinner",
-        "utils"
+        "@crdg/spinner"
       ],
+      "cssVars": {
+        "theme": {
+          "text-meta": "12.5px",
+          "spacing-control-xs": "22px",
+          "spacing-control-sm": "26px",
+          "spacing-control-md": "30px",
+          "spacing-control-lg": "36px",
+          "color-destructive-soft": "var(--destructive-soft)",
+          "ease-gr8r": "var(--ease)",
+          "color-border-strong": "var(--border-strong)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4",
+          "destructive-soft": "color-mix(in srgb, var(--destructive) 8%, transparent)",
+          "ease": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "dur": "140ms"
+        },
+        "dark": {
+          "border-strong": "#373946"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/button.tsx",
@@ -420,9 +503,7 @@
       "name": "card",
       "type": "registry:ui",
       "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/card.tsx",
@@ -437,9 +518,18 @@
         "@base-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-border-strong": "var(--border-strong)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4"
+        },
+        "dark": {
+          "border-strong": "#373946"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/checkbox.tsx",
@@ -469,9 +559,27 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@crdg/button",
-        "utils"
+        "@crdg/button"
       ],
+      "cssVars": {
+        "theme": {
+          "color-overlay": "var(--overlay)",
+          "shadow-pop": "var(--elevation-pop)",
+          "ease-gr8r": "var(--ease)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4",
+          "overlay": "rgb(18 20 34 / 0.28)",
+          "elevation-pop": "0 12px 32px -8px rgb(20 22 40 / 0.16), 0 2px 6px -2px rgb(20 22 40 / 0.06), 0 0 0 1px var(--border)",
+          "ease": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "dur": "140ms"
+        },
+        "dark": {
+          "border-strong": "#373946",
+          "overlay": "rgb(0 0 0 / 0.55)",
+          "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/dialog.tsx",
@@ -486,9 +594,22 @@
         "@base-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-destructive-soft": "var(--destructive-soft)",
+          "shadow-pop": "var(--elevation-pop)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4",
+          "destructive-soft": "color-mix(in srgb, var(--destructive) 8%, transparent)",
+          "elevation-pop": "0 12px 32px -8px rgb(20 22 40 / 0.16), 0 2px 6px -2px rgb(20 22 40 / 0.06), 0 0 0 1px var(--border)"
+        },
+        "dark": {
+          "border-strong": "#373946",
+          "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/dropdown-menu.tsx",
@@ -504,8 +625,7 @@
       ],
       "registryDependencies": [
         "@crdg/label",
-        "@crdg/separator",
-        "utils"
+        "@crdg/separator"
       ],
       "files": [
         {
@@ -535,9 +655,18 @@
         "input-otp",
         "lucide-react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-border-strong": "var(--border-strong)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4"
+        },
+        "dark": {
+          "border-strong": "#373946"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/input-otp.tsx",
@@ -551,9 +680,20 @@
       "dependencies": [
         "@base-ui/react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "spacing-control-xs": "22px",
+          "spacing-control-md": "30px",
+          "color-border-strong": "var(--border-strong)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4"
+        },
+        "dark": {
+          "border-strong": "#373946"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/input.tsx",
@@ -565,9 +705,7 @@
       "name": "label",
       "type": "registry:ui",
       "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/label.tsx",
@@ -583,9 +721,7 @@
         "class-variance-authority",
         "lucide-react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/navigation-menu.tsx",
@@ -600,8 +736,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@crdg/button",
-        "utils"
+        "@crdg/button"
       ],
       "files": [
         {
@@ -628,9 +763,20 @@
       "dependencies": [
         "@base-ui/react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "shadow-pop": "var(--elevation-pop)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4",
+          "elevation-pop": "0 12px 32px -8px rgb(20 22 40 / 0.16), 0 2px 6px -2px rgb(20 22 40 / 0.06), 0 0 0 1px var(--border)"
+        },
+        "dark": {
+          "border-strong": "#373946",
+          "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/popover.tsx",
@@ -644,9 +790,18 @@
       "dependencies": [
         "@base-ui/react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-border-strong": "var(--border-strong)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4"
+        },
+        "dark": {
+          "border-strong": "#373946"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/radio-group.tsx",
@@ -661,9 +816,23 @@
         "@base-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "spacing-control-sm": "26px",
+          "spacing-control-md": "30px",
+          "shadow-pop": "var(--elevation-pop)",
+          "color-border-strong": "var(--border-strong)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4",
+          "elevation-pop": "0 12px 32px -8px rgb(20 22 40 / 0.16), 0 2px 6px -2px rgb(20 22 40 / 0.06), 0 0 0 1px var(--border)"
+        },
+        "dark": {
+          "border-strong": "#373946",
+          "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/select.tsx",
@@ -677,9 +846,7 @@
       "dependencies": [
         "@base-ui/react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/separator.tsx",
@@ -695,9 +862,27 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@crdg/button",
-        "utils"
+        "@crdg/button"
       ],
+      "cssVars": {
+        "theme": {
+          "color-overlay": "var(--overlay)",
+          "shadow-pop": "var(--elevation-pop)",
+          "ease-drawer": "var(--ease-drawer)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4",
+          "overlay": "rgb(18 20 34 / 0.28)",
+          "elevation-pop": "0 12px 32px -8px rgb(20 22 40 / 0.16), 0 2px 6px -2px rgb(20 22 40 / 0.06), 0 0 0 1px var(--border)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "dur": "140ms"
+        },
+        "dark": {
+          "border-strong": "#373946",
+          "overlay": "rgb(0 0 0 / 0.55)",
+          "elevation-pop": "0 16px 40px -10px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border-strong)"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/sheet.tsx",
@@ -720,9 +905,14 @@
         "@crdg/sheet",
         "@crdg/skeleton",
         "@crdg/tooltip",
-        "@crdg/use-mobile",
-        "utils"
+        "@crdg/use-mobile"
       ],
+      "cssVars": {
+        "theme": {
+          "text-2xs": "11px",
+          "text-2xs--line-height": "16px"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/sidebar.tsx",
@@ -736,9 +926,18 @@
       "dependencies": [
         "class-variance-authority"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-surface-3": "var(--surface-3)"
+        },
+        "light": {
+          "surface-3": "#eceef6"
+        },
+        "dark": {
+          "surface-3": "#272832"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/skeleton.tsx",
@@ -769,9 +968,7 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/spinner.tsx",
@@ -785,9 +982,7 @@
       "dependencies": [
         "@base-ui/react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/switch.tsx",
@@ -799,9 +994,7 @@
       "name": "table",
       "type": "registry:ui",
       "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/table.tsx",
@@ -816,9 +1009,12 @@
         "@base-ui/react",
         "class-variance-authority"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "spacing-control-md": "30px"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/tabs.tsx",
@@ -830,9 +1026,18 @@
       "name": "textarea",
       "type": "registry:ui",
       "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-border-strong": "var(--border-strong)"
+        },
+        "light": {
+          "border-strong": "#d2d6e4"
+        },
+        "dark": {
+          "border-strong": "#373946"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/textarea.tsx",
@@ -848,8 +1053,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@crdg/toggle",
-        "utils"
+        "@crdg/toggle"
       ],
       "files": [
         {
@@ -865,9 +1069,20 @@
         "@base-ui/react",
         "class-variance-authority"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "text-meta": "12.5px",
+          "spacing-control-sm": "26px",
+          "spacing-control-md": "30px",
+          "spacing-control-lg": "36px",
+          "ease-gr8r": "var(--ease)"
+        },
+        "light": {
+          "ease": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "dur": "140ms"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/ui/toggle.tsx",
@@ -881,9 +1096,7 @@
       "dependencies": [
         "@base-ui/react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/crdg/ui/tooltip.tsx",
@@ -902,7 +1115,7 @@
         {
           "path": "registry/crdg/states/confirm-dialog.tsx",
           "type": "registry:component",
-          "target": "components/states/confirm-dialog.tsx"
+          "target": "@components/states/confirm-dialog.tsx"
         }
       ]
     },
@@ -912,14 +1125,25 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-surface-2": "var(--surface-2)",
+          "color-destructive-soft": "var(--destructive-soft)"
+        },
+        "light": {
+          "surface-2": "#f3f4f9",
+          "destructive-soft": "color-mix(in srgb, var(--destructive) 8%, transparent)"
+        },
+        "dark": {
+          "surface-2": "#202129"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/states/empty-state.tsx",
           "type": "registry:component",
-          "target": "components/states/empty-state.tsx"
+          "target": "@components/states/empty-state.tsx"
         }
       ]
     },
@@ -937,7 +1161,7 @@
         {
           "path": "registry/crdg/states/error-state.tsx",
           "type": "registry:component",
-          "target": "components/states/error-state.tsx"
+          "target": "@components/states/error-state.tsx"
         }
       ]
     },
@@ -948,11 +1172,24 @@
         "lucide-react"
       ],
       "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-warning-soft": "var(--warning-soft)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "warning": "#a25700",
+          "warning-soft": "color-mix(in srgb, var(--warning) 8%, transparent)"
+        },
+        "dark": {
+          "warning": "#d8a443"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/states/offline-banner.tsx",
           "type": "registry:component",
-          "target": "components/states/offline-banner.tsx"
+          "target": "@components/states/offline-banner.tsx"
         }
       ]
     },
@@ -961,14 +1198,26 @@
       "type": "registry:component",
       "dependencies": [],
       "registryDependencies": [
-        "@crdg/skeleton",
-        "utils"
+        "@crdg/skeleton"
       ],
+      "cssVars": {
+        "theme": {
+          "spacing-control-sm": "26px",
+          "spacing-row": "40px",
+          "shadow-card": "var(--elevation-card)"
+        },
+        "light": {
+          "elevation-card": "0 1px 2px rgb(20 22 40 / 0.04), 0 0 0 1px var(--border)"
+        },
+        "dark": {
+          "elevation-card": "0 0 0 1px var(--border)"
+        }
+      },
       "files": [
         {
           "path": "registry/crdg/states/skeletons.tsx",
           "type": "registry:component",
-          "target": "components/states/skeletons.tsx"
+          "target": "@components/states/skeletons.tsx"
         }
       ]
     },

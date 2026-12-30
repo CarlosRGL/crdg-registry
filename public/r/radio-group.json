@@ -4,9 +4,7 @@
   "dependencies": [
     "@base-ui/react"
   ],
-  "registryDependencies": [
-    "utils"
-  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "registry/crdg/ui/radio-group.tsx",
@@ -14,5 +12,16 @@
       "type": "registry:ui"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "color-border-strong": "var(--border-strong)"
+    },
+    "light": {
+      "border-strong": "#d2d6e4"
+    },
+    "dark": {
+      "border-strong": "#373946"
+    }
+  },
   "type": "registry:ui"
 }

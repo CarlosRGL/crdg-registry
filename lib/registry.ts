@@ -17,7 +17,7 @@ export type Category = { slug: string; label: string; items: RegistryItem[] };
 export const items = registry.items as RegistryItem[];
 
 const CATEGORIES: { slug: string; label: string; match: (item: RegistryItem) => boolean }[] = [
-    { slug: 'theme', label: 'Theme', match: (i) => i.type === 'registry:theme' || i.type === 'registry:item' },
+    { slug: 'theme', label: 'Theme', match: (i) => i.type === 'registry:theme' },
     { slug: 'ui', label: 'Components', match: (i) => i.type === 'registry:ui' },
     { slug: 'states', label: 'States', match: (i) => i.type === 'registry:component' },
     { slug: 'hooks', label: 'Hooks', match: (i) => i.type === 'registry:hook' },

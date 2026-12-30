@@ -6,8 +6,7 @@
   ],
   "registryDependencies": [
     "@crdg/label",
-    "@crdg/separator",
-    "utils"
+    "@crdg/separator"
   ],
   "files": [
     {

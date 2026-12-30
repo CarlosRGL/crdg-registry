@@ -19,9 +19,9 @@ const toggleVariants = cva(
       },
       size: {
         default:
-          "h-control-md min-w-control-md px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        sm: "h-control-sm min-w-control-sm rounded-[min(var(--radius-md),12px)] px-2.5 text-meta has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-control-lg min-w-control-lg px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+          "h-(--spacing-control-md) min-w-(--spacing-control-md) px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        sm: "h-(--spacing-control-sm) min-w-(--spacing-control-sm) rounded-[min(var(--radius-md),12px)] px-2.5 text-(length:--text-meta) has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-(--spacing-control-lg) min-w-(--spacing-control-lg) px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
       },
     },
     defaultVariants: {

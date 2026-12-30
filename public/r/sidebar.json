@@ -13,8 +13,7 @@
     "@crdg/sheet",
     "@crdg/skeleton",
     "@crdg/tooltip",
-    "@crdg/use-mobile",
-    "utils"
+    "@crdg/use-mobile"
   ],
   "files": [
     {
@@ -23,5 +22,11 @@
       "type": "registry:ui"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "text-2xs": "11px",
+      "text-2xs--line-height": "16px"
+    }
+  },
   "type": "registry:ui"
 }

@@ -4,9 +4,7 @@
   "dependencies": [
     "@base-ui/react"
   ],
-  "registryDependencies": [
-    "utils"
-  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "registry/crdg/ui/tooltip.tsx",
